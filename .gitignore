@@ -1,0 +1,8 @@
+/wrangler.jsonc
+/.dev.vars
+/.wrangler/
+/node_modules/
+/data/
+/.vercel/
+/.env*
+!/.env.example

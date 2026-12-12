@@ -1,0 +1,10 @@
+{
+ "$schema":"https://openapi.vercel.sh/vercel.json",
+ "framework":null,
+ "outputDirectory":"static",
+ "functions":{"api/dispatch.mjs":{"includeFiles":"web/**"}},
+ "rewrites":[
+  {"source":"/","destination":"/api/dispatch?__target=/"},
+  {"source":"/:path*","destination":"/api/dispatch?__target=/:path*"}
+ ]
+}

@@ -1,0 +1,15 @@
+.ops{padding-block:clamp(38px,6vw,78px);max-width:860px}
+.ops h1{margin:.15em 0 .3em;font-size:clamp(2.3rem,8vw,4.1rem)}
+.ops h2{font-size:clamp(1.5rem,5vw,2.2rem);margin-bottom:.5em}
+.ops-card{padding:clamp(17px,3.5vw,32px);background:#fff6e9;border:1px solid #dfcab4;border-radius:13px;margin-block:22px}
+.ops .fields{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 15px}
+.ops label{display:block;font-size:.95rem;font-weight:700}
+.ops input{display:block;min-height:44px;padding:8px 10px;margin-top:4px;max-width:100%;background:#fffdf9;border:1px solid #9d7763;border-radius:6px;font:inherit}
+.ops button,.ops a.button{min-height:44px}
+.ops li{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-block:9px;border-bottom:1px solid #e5cdb9}
+.ops ul{padding:0;list-style:none}
+.ops li span{flex:1 1 170px}
+.ops .is-full{color:#693525}
+.ops .is-ready{color:#205844;font-weight:700}
+.ops [hidden]{display:none!important}
+.ops .tick{display:flex;align-items:center;gap:.45rem;align-self:end;min-height:44px}.ops .tick input{min-height:auto;margin:0}.ops #preset{margin-bottom:1rem}

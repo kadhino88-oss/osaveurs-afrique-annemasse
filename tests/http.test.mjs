@@ -1,0 +1,143 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {randomUUID} from 'node:crypto';
+import {createServer} from 'node:http';
+import worker from '../src/index.mjs';
+const root=new URL('../',import.meta.url);
+const dgCode='verification-locale-aucune-cle-de-deploiement';
+const day='2027-01-26';
+function environment(){
+ const sqlite=new DatabaseSync(':memory:');
+ for(const file of ['0000_tables.sql','0001_service_regulier.sql','0002_connexion.sql'])sqlite.exec(readFileSync(new URL('migrations/'+file,root),'utf8'));
+ const DB={prepare(sql){
+  const stmt=sqlite.prepare(sql);
+  return{bind(...args){
+   const key=[...new Set([...sql.matchAll(/\?(\d+)/g)].map(x=>x[1]))];
+   const bound=key.length?[Object.fromEntries(key.map(k=>[k,args[Number(k)-1]]))]:args;
+   return {all:async()=>({results:stmt.all(...bound)}),run:async()=>stmt.run(...bound)};
+  }};
+ },async batch(items){sqlite.exec('BEGIN');try{const out=[];for(const x of items)out.push(await x.all());sqlite.exec('COMMIT');return out;}catch(e){sqlite.exec('ROLLBACK');throw e;}}};
+ const ASSETS={async fetch(req){
+  const p=new URL(req.url).pathname;
+  const f=new URL('web'+p,root);if(!f.href.startsWith(new URL('web/',root).href))throw Error('fixture path');
+  try{return new Response(req.method==='HEAD'?null:readFileSync(f),{headers:{'content-type':p.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream'}});}
+  catch{return new Response('Not found',{status:404});}
+ }};
+ return {sqlite,DB,ASSETS,DG_SETUP_CODE:dgCode};
+}
+async function http(t,env=environment()){
+ const server=createServer(async(req,res)=>{
+  try{
+   const parts=[];for await(const part of req)parts.push(part);
+   const u='http://127.0.0.1:'+server.address().port+req.url;
+   const shape={method:req.method,headers:req.headers};
+   if(parts.length)shape.body=Buffer.concat(parts);
+   const result=await worker.fetch(new Request(u,shape),env);
+   res.writeHead(result.status,Object.fromEntries(result.headers));res.end(Buffer.from(await result.arrayBuffer()));
+  }catch(e){res.writeHead(500);res.end(e.name);}
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ t.after(()=>new Promise(resolve=>server.close(resolve)));
+ const origin='http://127.0.0.1:'+server.address().port;
+ async function call(path,{data,session,headers={}}={}){
+  if(session)headers.cookie=session;
+  if(data)headers={'content-type':'application/json',origin,...headers};
+  return fetch(origin+path,{method:data?'POST':'GET',headers,body:data?JSON.stringify(data):undefined,redirect:'manual'});
+ }
+ return {call,env};
+}
+const api='/api/reservations';
+const staff=api+'/equipe';
+const boot=(call,session)=>call(staff+'/configuration-restaurant',{data:{confirm:true},session});
+async function login(call,role,code){
+ const r=await call('/auth/connexion',{data:{role,code}});
+ const cookie=r.headers.get('set-cookie');
+ return {r,cookie,session:cookie?.split(';')[0]};
+}
+test('standalone HTTP: gates deny guests and forged headers, without ChatGPT sign-in',async t=>{
+ const {call}=await http(t);
+ assert.match(await (await call('/admin/connexion/')).text(),/Aucun compte ChatGPT nécessaire/);
+ assert.equal((await call('/admin/')).status,303);
+ assert.equal((await call('/tables.html')).status,404);
+ assert.equal((await call('/disponibilites/')).status,303);
+ assert.equal((await call('/app.webmanifest')).status,200);
+ assert.equal((await call('/service-worker.js')).status,200);
+ const forged={ 'oai-authenticated-user-id':'dg','oai-authenticated-user-email':'dg@example.invalid' };
+ assert.equal((await call(staff+'/planning?jour='+day,{headers:forged})).status,401);
+ assert.equal((await login(call,'dg','abcdefghijklmnopqrstuvwxy1234567')).r.status,401);
+ const dg=await login(call,'dg',dgCode);assert.equal(dg.r.status,200);
+ for(const attr of ['HttpOnly','SameSite=Strict','Secure','Path=/'])assert.ok(dg.cookie.includes(attr));
+ const app=await call('/admin/',{session:dg.session});
+ assert.equal(app.status,200);assert.ok(app.headers.get('cache-control').includes('no-store'));
+ assert.equal((await call('/auth/tablette-code',{data:{},session:dg.session,headers:{origin:'https://elsewhere.invalid'}})).status,403);
+});
+test('DG configures and revokes the tablet; table cannot alter room; shared availability syncs',async t=>{
+ const {call,env}=await http(t);
+ const dg=await login(call,'dg',dgCode);
+ const p=await boot(call,dg.session);
+ assert.deepEqual(await p.json(),{tables:21,seats:102,opens:660,closes:1500,duration:90});
+ const code=(await (await call('/auth/tablette-code',{data:{},session:dg.session})).json()).code;
+ assert.match(code,/^[a-zA-Z0-9_-]{43}$/);
+ assert.notEqual(env.sqlite.prepare('SELECT digest FROM tablet_access').get().digest,code);
+ const tb=await login(call,'tablette',code);assert.equal(tb.r.status,200);
+ const get=await call(staff+'/planning?jour='+day,{session:tb.session});assert.equal((await get.json()).role,'staff');
+ assert.equal((await call('/auth/tablette-code',{data:{},session:tb.session})).status,403);
+ assert.equal((await call(staff+'/duree-standard',{data:{duration:60},session:tb.session})).status,403);
+ const id=[];
+ for(let i=0;i<4;i++){id.push(randomUUID());assert.equal((await call(staff+'/inscrire',{data:{day,start:1170,guests:8,id:id[i]},session:tb.session})).status,201);}
+ const availability=async()=>((await (await call(api+'/disponibilites?jour='+day+'&personnes=8',{session:dg.session})).json()).slots).find(s=>s.start===1170).available;
+ assert.equal(await availability(),false);
+ assert.equal((await call(staff+'/inscrire',{data:{day,start:1170,guests:8,id:randomUUID()},session:tb.session})).status,409);
+ assert.equal((await call(staff+'/deplacer',{data:{day,start:1260,guests:8,id:id[0]},session:tb.session})).status,200);
+ assert.equal(await availability(),true);
+ for(const v of id)assert.equal((await call(staff+'/annuler',{data:{id:v},session:tb.session})).status,200);
+ const replacement=(await(await call('/auth/tablette-code',{data:{},session:dg.session})).json()).code;
+ assert.notEqual(replacement,code);
+ assert.equal((await call(staff+'/planning?jour='+day,{session:tb.session})).status,401);
+ assert.equal((await login(call,'tablette',code)).r.status,401);
+ assert.equal((await login(call,'tablette',replacement)).r.status,200);
+ assert.equal((await call('/auth/deconnexion',{data:{},session:dg.session})).status,200);
+ assert.equal((await call(staff+'/planning?jour='+day,{session:dg.session})).status,401);
+ assert.equal(env.sqlite.prepare('SELECT count(*) AS n FROM bookings WHERE cancelled=0').get().n,0);
+});
+test('repeated invalid code attempts are throttled; never store clear codes',async t=>{
+ const {call,env}=await http(t);
+ for(let i=0;i<12;i++)assert.equal((await login(call,'tablette','wrong-long-unpredictable-not-our-code')).r.status,401);
+ const blocked=await login(call,'tablette','wrong-long-unpredictable-not-our-code');assert.equal(blocked.r.status,429);
+ assert.equal(env.sqlite.prepare('SELECT attempts FROM auth_attempts').get().attempts,12);
+ assert.equal(env.sqlite.prepare('SELECT count(*) AS n FROM access_sessions').get().n,0);
+});
+
+test('seven vitrine pages and /admin use one origin; private preview stays gated',async t=>{
+ const {call,env}=await http(t);
+ const dg=await login(call,'dg',dgCode);
+ for(const p of ['/','/restaurant/','/carte/','/reserver/','/traiteur/','/contact/','/informations/']){
+  const r=await call(p,{session:dg.session});assert.equal(r.status,200,p);
+  const html=await r.text();assert.match(html,/id="contenu"/);assert.match(html,/href="\/admin\/"/);
+  assert.match(html,/noindex, nofollow/);assert.doesNotMatch(html,/demo-disponibilites|__SITE_ORIGIN__/);
+  assert.equal((await call(p)).status,303,p);
+ }
+ assert.equal((await call('/assets/carte/tchepe-du-restaurant.webp')).status,401);
+ assert.equal((await call('/assets/carte/tchepe-du-restaurant.webp',{session:dg.session})).status,200);
+ assert.equal((await call('/vitrine/index.html')).status,404);
+ assert.equal((await call('/sitemap.xml')).status,404);
+ assert.equal((await call('/menu.js',{session:dg.session})).status,200);
+ // Production mode is a separate, explicit HTTPS origin setting.
+ const host='https://restaurant.example.invalid';
+ const published={...env,VITRINE_PUBLIC:'enabled',SITE_ORIGIN:host};
+ const request=(p,config=published)=>worker.fetch(new Request(host+p),config);
+ const home=await request('/');assert.equal(home.status,200);
+ const markup=await home.text();assert.match(markup,/rel="canonical" href="https:\/\/restaurant.example.invalid\/"/);
+ assert.equal(home.headers.get('x-robots-tag'),null);assert.doesNotMatch(markup,/Aperçu privé/);
+ assert.equal((await request('/admin/')).status,303);
+ assert.match(await (await request('/robots.txt')).text(),/Disallow: \/admin\//);
+ const sitemap=await (await request('/sitemap.xml')).text();assert.equal((sitemap.match(/<loc>/g)||[]).length,7);
+ assert.doesNotMatch(sitemap,/admin/);
+ assert.equal((await request('/assets/carte/tchepe-du-restaurant.webp')).status,200);
+ assert.equal((await request('/disponibilites/')).status,303);
+ assert.equal((await request('/disponibilites/',{...published,PUBLIC_AVAILABILITY:'enabled'})).status,200);
+ const bad=await request('/',{...published,SITE_ORIGIN:'https://other.invalid'});
+ assert.equal(bad.status,303);
+});
