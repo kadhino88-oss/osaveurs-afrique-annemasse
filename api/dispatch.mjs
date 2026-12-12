@@ -15,6 +15,8 @@ const ASSETS={async fetch(request){
  try{return new Response(request.method==='HEAD'?null:await readFile(fileURLToPath(url)),{headers:{'content-type':type}});}
  catch{return new Response(null,{status:404});}
 }};
+// The host rewrite removes trailing slashes; normalize only the app's known page routes.
+const htmlPage=/^\/(?:admin(?:\/connexion)?|restaurant|carte|reserver|traiteur|contact|informations|disponibilites|connexion|equipe\/tables)\/?$/;
 let db;
 function getDb(){
  if(db)return db;
@@ -34,6 +36,7 @@ async function route(request){
   if(!/^[/][a-zA-Z0-9_./-]*$/.test(raw)||raw.startsWith('//')||raw.split('/').some(v=>v==='..'||v==='.'))return error(404);
   u.pathname=raw;u.searchParams.delete('__target');
  }
+ if(htmlPage.test(u.pathname)&&!u.pathname.endsWith('/'))u.pathname+='/';
  if(u.pathname.startsWith('/api/dispatch'))return error(404);
  const DB=getDb();
  if(!DB){
@@ -46,6 +49,12 @@ async function route(request){
    return Response.json({database:'prête'},{headers:{'cache-control':'no-store','x-robots-tag':'noindex'}});
   }catch{return error(503);}
  }
- return worker.fetch(new Request(u,request),{DB,ASSETS,DG_SETUP_CODE:process.env.DG_SETUP_CODE,SITE_ORIGIN:process.env.SITE_ORIGIN,VITRINE_PUBLIC:process.env.VITRINE_PUBLIC,PUBLIC_AVAILABILITY:process.env.PUBLIC_AVAILABILITY});
+ const result=await worker.fetch(new Request(u,request),{DB,ASSETS,DG_SETUP_CODE:process.env.DG_SETUP_CODE,SITE_ORIGIN:process.env.SITE_ORIGIN,VITRINE_PUBLIC:process.env.VITRINE_PUBLIC,PUBLIC_AVAILABILITY:process.env.PUBLIC_AVAILABILITY});
+ const location=result.headers.get('location');
+ if(location&&htmlPage.test(location)&&location.endsWith('/')){
+  const headers=new Headers(result.headers);headers.set('location',location.slice(0,-1));
+  return new Response(result.body,{status:result.status,headers});
+ }
+ return result;
 }
 export {route as GET,route as HEAD,route as POST};
