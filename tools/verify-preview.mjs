@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {randomBytes,randomUUID} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {createClient} from '@libsql/client/web';
 import {adaptLibsql} from '../src/libsql-d1.mjs';
@@ -13,7 +14,14 @@ if(e.VERCEL_ENV==='preview'&&e.VERCEL_GIT_COMMIT_REF==='recette/turso-planning')
  execFileSync(process.execPath,['tools/migrate-libsql.mjs'],{stdio:'inherit',env:{...e,OSAVEURS_DATABASE_URL:url,OSAVEURS_DATABASE_TOKEN:authToken}});
  const client=createClient({url,authToken});
  const code=randomBytes(32).toString('base64url');
- const env={DB:adaptLibsql(client),DG_SETUP_CODE:code};
+ const root=new URL('../web/',import.meta.url);
+ const ASSETS={async fetch(req){
+  const target=new URL('.'+new URL(req.url).pathname,root);
+  if(!target.href.startsWith(root.href))return new Response(null,{status:404});
+  try{return new Response(await readFile(target),{headers:{'content-type':'text/html; charset=utf-8'}});}
+  catch{return new Response(null,{status:404});}
+ }};
+ const env={DB:adaptLibsql(client),ASSETS,DG_SETUP_CODE:code};
  const day=new Date(Date.now()+7*86400000).toISOString().slice(0,10);
  const staff='/api/reservations/equipe';
  const origin='https://recette.local';
@@ -33,6 +41,7 @@ if(e.VERCEL_ENV==='preview'&&e.VERCEL_GIT_COMMIT_REF==='recette/turso-planning')
   assert.equal(Number((await client.execute('SELECT COUNT(*) AS n FROM tablet_access')).rows[0].n),0,'La recette ne doit pas remplacer le code existant');
   assert.equal((await call(staff+'/planning?jour='+day)).status,401);
   dg=await login('dg',code);
+  assert.equal((await call('/admin/',null,dg)).status,200);
   const conf=await call(staff+'/configuration-restaurant',{confirm:true},dg);
   assert.deepEqual(await conf.json(),{tables:21,seats:102,opens:660,closes:1500,duration:90});
   const ticket=await call('/auth/tablette-code',{},dg);
