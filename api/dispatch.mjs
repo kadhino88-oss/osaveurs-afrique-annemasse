@@ -18,7 +18,10 @@ const ASSETS={async fetch(request){
 let db;
 function getDb(){
  if(db)return db;
- const url=process.env.OSAVEURS_DATABASE_URL,authToken=process.env.OSAVEURS_DATABASE_TOKEN;
+ const e=process.env;
+ const preview=e.VERCEL_ENV==='preview'&&e.VERCEL_GIT_COMMIT_REF==='recette/turso-planning';
+ const url=preview?e.TURSO_DATABASE_URL:e.OSAVEURS_DATABASE_URL;
+ const authToken=preview?e.TURSO_AUTH_TOKEN:e.OSAVEURS_DATABASE_TOKEN;
  if(!url||!authToken)return null;
  db=adaptLibsql(createClient({url,authToken}));return db;
 }

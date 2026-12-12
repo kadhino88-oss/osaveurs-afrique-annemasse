@@ -1,6 +1,7 @@
 {
  "$schema":"https://openapi.vercel.sh/vercel.json",
  "framework":null,
+ "buildCommand":"node tools/verify-preview.mjs",
  "outputDirectory":"static",
  "functions":{"api/dispatch.mjs":{"includeFiles":"web/**"}},
  "rewrites":[
