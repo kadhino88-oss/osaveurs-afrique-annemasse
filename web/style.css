@@ -352,3 +352,21 @@ body{background:var(--paper)}
  #accueil.hero-video .hero-film-back video{width:100%;object-position:center 45%}
  #accueil.hero-video .hero-film-back::after{background:linear-gradient(90deg,#21120ee0,#21120e62),linear-gradient(0deg,#21120ecc,transparent 70%)}
 }
+
+/* Accueil : le titre, les spécialités et les actions occupent chacun leur zone. */
+#accueil.hero-video .hero-grid{min-height:0}
+#accueil.hero-video .intro{display:grid;max-width:none;min-height:clamp(480px,60vh,640px);grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-rows:auto 1fr auto auto;grid-template-areas:"tag place" "title desc" "actions desc" "event control";gap:clamp(.55rem,1.4vw,1.15rem) clamp(1.65rem,5vw,5rem);padding-block:clamp(1.5rem,3.2vw,3.1rem)}
+#accueil.hero-video .intro>.eyebrow{grid-area:tag;align-self:center;margin:0}
+#accueil.hero-video .intro>h1{grid-area:title;align-self:center;margin:0;text-shadow:0 3px 24px #160c09ad}
+#accueil.hero-video .intro>.intro-text{grid-area:desc;justify-self:end;align-self:end;max-width:39ch;margin:0;padding:1.05rem 1.2rem;border-left:2px solid #ffbf8f;border-radius:0 13px 13px 0;background:#241410de;box-shadow:0 10px 26px #12080430}
+#accueil.hero-video .intro>.actions{grid-area:actions;margin:0;align-self:start}
+#accueil.hero-video .intro>.celebration-link{grid-area:event;justify-self:start;margin:0}
+#accueil.hero-video .intro>.hero-location{grid-area:place;justify-self:end;align-self:start;margin:0;padding:.45rem .72rem;border:1px solid #ffd9b88f;border-radius:99px;background:#21120edc}
+#accueil.hero-video .intro>.hero-film-control{grid-area:control;justify-self:end;align-self:end;margin:0}
+#accueil.hero-video .hero-film-back video{width:76%;mask-image:linear-gradient(90deg,transparent 0%,#000 23%)}
+@media(max-width:760px){
+ #accueil.hero-video .intro{min-height:0;grid-template-columns:minmax(0,1fr);grid-template-areas:"tag" "title" "desc" "actions" "event" "place" "control";grid-template-rows:auto;gap:.85rem;padding-block:1.2rem 1.25rem}
+ #accueil.hero-video .intro>.intro-text{max-width:35ch;padding:.66rem .75rem}
+ #accueil.hero-video .intro>.hero-location{justify-self:start}
+ #accueil.hero-video .hero-film-back video{width:100%;mask-image:none}
+}
