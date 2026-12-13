@@ -52,15 +52,6 @@
 })();
 
 (() => {
- for(const area of document.querySelectorAll('[data-map-choice]')){
-  const trigger=area.querySelector('[data-map-on]'), off=area.querySelector('[data-map-off]'), host=area.querySelector('[data-map-host]'), template=area.querySelector('template');
-  if(!trigger||!off||!host||!template)continue;
-  trigger.hidden=false;
-  trigger.addEventListener('click',()=>{host.replaceChildren(template.content.cloneNode(true));trigger.hidden=true;off.hidden=false;off.focus();});
-  off.addEventListener('click',()=>{host.replaceChildren();off.hidden=true;trigger.hidden=false;trigger.focus();});
- }
-})();
-(() => {
  const hero=document.querySelector('[data-film-hero]'), media=hero?.querySelector('[data-hero-film]'), toggle=document.querySelector('[data-film-control]');
  if(!media||!toggle)return;
  const lowMotion=matchMedia('(prefers-reduced-motion: reduce)');

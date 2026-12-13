@@ -423,3 +423,7 @@ body{background:var(--paper)}
 
 #accueil.hero-video .intro>.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;justify-self:center;width:min(100%,32rem);gap:clamp(.72rem,1.8vw,1.6rem)}
 #accueil.hero-video .intro>.actions .button{box-sizing:border-box;width:100%;min-width:0;min-height:50px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;white-space:normal}
+
+.restaurant-map-static .location-plan{display:block;width:100%;height:auto;aspect-ratio:900/560;object-fit:contain;background:#f1ebe1}
+.location-map-credit{margin:0!important;padding:.24em .75em;text-align:right;font-size:.74rem;color:#674d3d;background:#f8efe1}
+.location-map-credit a{text-underline-offset:2px}
