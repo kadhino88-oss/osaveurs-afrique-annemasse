@@ -109,7 +109,7 @@ async function vitrine(req,env,p,origin){
  const availability=Boolean(env.DB)&&env.PUBLIC_AVAILABILITY==='enabled'&&Boolean(origin);
  html=html.replace('<!--AVAILABILITY_LINK-->',availability?'<section class="wrap sub-section condensed"><h2>Consulter les disponibilités</h2><p>Les places indicatives sont mises à jour par l’équipe. Réservez toujours par téléphone.</p><a class="button clay" href="/disponibilites/">Voir les disponibilités</a></section>':'');
  const headers={...H,'content-type':'text/html; charset=utf-8'};
- if(p==='/contact/'||p==='/reserver/')headers['content-security-policy']+='; frame-src https://www.openstreetmap.org';
+ if(p==='/contact/'||p==='/reserver/')headers['content-security-policy']+='; frame-src https://www.google.com';
  if(origin){
   delete headers['x-robots-tag'];
   html=html.replace('<meta name="robots" content="noindex, nofollow">','<link rel="canonical" href="'+origin+p+'">');
