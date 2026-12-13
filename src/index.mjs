@@ -100,7 +100,7 @@ async function vitrine(req,env,p,origin){
  const site=origin||new URL(req.url).origin;
  html=html.replaceAll('__SITE_ORIGIN__',site);
  html=html.replace(/(<\/footer>)/,'<p class="wrap"><a href="/admin/">Espace équipe</a></p>$1');
- const availability=env.PUBLIC_AVAILABILITY==='enabled'&&Boolean(origin);
+ const availability=Boolean(env.DB)&&env.PUBLIC_AVAILABILITY==='enabled'&&Boolean(origin);
  html=html.replace('<!--AVAILABILITY_LINK-->',availability?'<section class="wrap sub-section condensed"><h2>Consulter les disponibilités</h2><p>Les places indicatives sont mises à jour par l’équipe. Réservez toujours par téléphone.</p><a class="button clay" href="/disponibilites/">Voir les disponibilités</a></section>':'');
  const headers={...H,'content-type':'text/html; charset=utf-8'};
  if(origin){
@@ -114,9 +114,10 @@ async function vitrine(req,env,p,origin){
 export default {async fetch(req,env){
  const url=new URL(req.url), p=url.pathname;
  try {
-  if(!env.DB||!env.ASSETS)return json({error:'Service non configuré.'},503);
+  if(!env.ASSETS)return json({error:'Service non configuré.'},503);
   const publicSite=publicOrigin(env,url.origin);
-  const publicAvailability=Boolean(publicSite)&&env.PUBLIC_AVAILABILITY==='enabled';
+  const publicAvailability=Boolean(env.DB)&&Boolean(publicSite)&&env.PUBLIC_AVAILABILITY==='enabled';
+  if(!env.DB&&(p.startsWith('/auth/')||p.startsWith('/api/reservations/')||p==='/admin/'||p==='/admin/connexion/'||p==='/disponibilites/'))return json({error:'Planning indisponible. Réservez par téléphone.'},503);
   if(p.startsWith('/auth/'))return await auth(req,env,url);
   if(p.startsWith('/api/reservations/')){
    const actor=await session(req,env);
@@ -144,9 +145,9 @@ export default {async fetch(req,env){
    return new Response(html,{status:page.status,headers:page.headers});
   }
   if(!p.endsWith('/')&&routes.has(p+'/'))return redirect(p+'/');
-  if(routes.has(p))return publicSite||await session(req,env)?await vitrine(req,env,p,publicSite):redirect('/admin/connexion/');
+  if(routes.has(p))return publicSite||(env.DB&&await session(req,env))?await vitrine(req,env,p,publicSite):redirect('/admin/connexion/');
   if(p==='/menu.js'||p==='/traiteur.js'||(/^\/assets\/(?:carte\/)?[a-z0-9-]+\.webp$/.test(p))){
-   if(!publicSite&&!await session(req,env))return json({error:'Connexion requise.'},401);
+   if(!publicSite&&!(env.DB&&await session(req,env)))return json({error:'Connexion requise.'},401);
    return await asset(req,env,p.startsWith('/assets/')?p:'/vitrine'+p, false);
   }
   return json({error:'Page introuvable.'},404);

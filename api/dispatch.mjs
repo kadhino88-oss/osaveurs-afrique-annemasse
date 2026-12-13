@@ -39,11 +39,8 @@ async function route(request){
  if(htmlPage.test(u.pathname)&&!u.pathname.endsWith('/'))u.pathname+='/';
  if(u.pathname.startsWith('/api/dispatch'))return error(404);
  const DB=getDb();
- if(!DB){
-  if(u.pathname==='/healthz')return Response.json({database:'non_configuree'},{status:503,headers:{'cache-control':'no-store','x-robots-tag':'noindex'}});
-  return error(503);
- }
  if(u.pathname==='/healthz'){
+  if(!DB)return Response.json({database:'non_configuree'},{status:503,headers:{'cache-control':'no-store','x-robots-tag':'noindex'}});
   try{
    await DB.prepare('SELECT 1 FROM regular_services LIMIT 1').bind().all();
    return Response.json({database:'prête'},{headers:{'cache-control':'no-store','x-robots-tag':'noindex'}});
