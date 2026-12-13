@@ -451,3 +451,14 @@ body{background:var(--paper)}
 #boissons .dish-copy>span:last-child,#boissons>.dish>strong{padding-inline:0}
 #boissons .dish-copy small{font-size:.75rem;line-height:1.35}
 @media(max-width:380px){#boissons{padding-inline:10px;column-gap:10px}}
+
+/* Visuels plats : même échelle et fond studio, sans badge ni bordure. */
+.menu-category:not(#boissons) .dish-copy>.catalogue-photo{
+ width:clamp(66px,10vw,92px);height:auto;aspect-ratio:1;
+ flex:0 0 clamp(66px,10vw,92px);border:0;padding:0;border-radius:7px;
+ background:#eadbc9;
+}
+.menu-category:not(#boissons) .catalogue-photo::after{content:none}
+.menu-category:not(#boissons) .dish-copy .catalogue-photo img{
+ width:100%;height:100%;object-fit:contain;border:0;border-radius:0;background:none;
+}
