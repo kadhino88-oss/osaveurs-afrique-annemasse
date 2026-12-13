@@ -257,7 +257,7 @@ body{background:var(--paper)}
 .plate-card>.photo-signature{border:0;border-bottom:1px solid #e0c4a3;border-radius:0;padding:4px}
 .food-live-photos .photo-signature{border:0;border-radius:0}
 .food-live-photos .photo-signature::after{width:24px;height:24px}
-#boissons .catalogue-photo{display:grid;place-items:center;width:100px;height:111px;flex:0 0 100px;padding:7px 16px 7px 8px;background:radial-gradient(ellipse at 50% 50%,#fff1dcdd 7%,#f6e2c7ab 65%,#e4c39870 100%),url('/assets/nappe-baoule.svg') center / 168px 112px repeat;border-color:#dfc3a2;border-radius:11px}
+#boissons .catalogue-photo{display:grid;place-items:center;width:100px;height:111px;flex:0 0 100px;padding:7px 16px 7px 8px;background:radial-gradient(ellipse at 50% 50%,#fff2ce47 6%,#f5cb8f33 55%,#28182a26 100%),url('/assets/nappe-kita.svg') center / 168px 112px repeat;border-color:#dfc3a2;border-radius:11px}
 #boissons .catalogue-photo::after{width:21px;height:21px;right:4px;top:4px}
 #boissons .dish-copy .catalogue-photo img{height:90px;width:auto;max-width:none;flex:none;object-fit:fill;transform:none;border-radius:0;background:none}
 #boissons .catalogue-photo img:is([src$="coca-cola.webp"],[src$="fanta.webp"],[src$="red-bull.webp"],[src$="bouteille-whisky-verre.webp"]){mix-blend-mode:multiply}
@@ -290,7 +290,7 @@ body{background:var(--paper)}
 #boissons .catalogue-photo img[src$="jus-bissap.webp"]{clip-path:polygon(46.6% 3.9%,50.8% 3.6%,54.7% 4.4%,58.1% 5.9%,60.9% 8.8%,62.8% 12.8%,62.8% 18.4%,61.5% 23.5%,65.6% 29.6%,65.1% 54.7%,64.0% 62.6%,64.8% 66.5%,63.5% 74.3%,63.3% 91.1%,58.7% 96.6%,54.4% 98.3%,53.9% 100.0%,46.9% 100.0%,38.5% 92.2%,37.1% 70.4%,36.4% 66.5%,35.0% 64.2%,35.0% 59.2%,35.9% 57.0%,34.4% 30.2%,37.7% 22.9%,37.3% 11.7%,39.0% 7.8%,40.8% 5.9%,43.0% 4.5%)}
 
 /* Le même studio crème derrière chacune des 52 miniatures. Les sources restent intactes. */
-.catalogue-studio{--studio-creme:radial-gradient(ellipse at 50% 50%,#fff1dcdd 7%,#f6e2c7ab 65%,#e4c39870 100%),url('/assets/nappe-baoule.svg') center / 168px 112px repeat}
+.catalogue-studio{--studio-creme:radial-gradient(ellipse at 50% 50%,#fff2ce47 6%,#f5cb8f33 55%,#28182a26 100%),url('/assets/nappe-kita.svg') center / 168px 112px repeat}
 .catalogue-studio .catalogue-photo,.catalogue-studio #boissons .catalogue-photo,.catalogue-studio .plate-card>.photo-signature,.catalogue-studio .subhero .photo-signature{background:var(--studio-creme)}
 .catalogue-studio .menu-category:not(#boissons) .catalogue-photo{display:grid;place-items:center;padding:3px 7px 3px 4px}
 .catalogue-studio .menu-category:not(#boissons) .catalogue-photo>img{display:block;height:auto;width:auto;max-width:100%;max-height:100%;min-width:0;object-fit:fill;border-radius:0;background:none}
@@ -358,7 +358,7 @@ body{background:var(--paper)}
 .plat-sur-creme img[src$="/assiette-poisson-maison.webp"],.hero-slides img[src$="/assiette-poisson-maison.webp"]{clip-path:polygon(15% 32%,22% 21%,35% 20%,43% 17%,52% 16%,62% 19%,68% 24%,73% 27%,76% 37%,80% 45%,86% 53%,90% 64%,91% 73%,87% 82%,73% 89%,57% 94%,44% 91%,37% 85%,31% 88%,26% 83%,19% 82%,15% 77%,15% 68%,10% 60%,14% 54%,10% 47%,12% 40%)}
 .plat-sur-creme img[src$="/sauce-maison.webp"],.hero-slides img[src$="/sauce-maison.webp"]{clip-path:ellipse(57% 49% at 50% 55%)}
 .plat-sur-creme img[src$="/detail.webp"],.hero-slides img[src$="/detail.webp"]{clip-path:ellipse(56% 56% at 49% 50%)}
-:root{--studio-creme:radial-gradient(ellipse at 50% 50%,#fff1dcdd 7%,#f6e2c7ab 65%,#e4c39870 100%),url('/assets/nappe-baoule.svg') center / 168px 112px repeat}
+:root{--studio-creme:radial-gradient(ellipse at 50% 50%,#fff2ce47 6%,#f5cb8f33 55%,#28182a26 100%),url('/assets/nappe-kita.svg') center / 168px 112px repeat}
 .plats-unifies .plat-sur-creme,.plats-unifies .plate-card>.photo-signature,.plats-unifies .hero-slides{background:var(--studio-creme)}
 .plats-unifies .plat-sur-creme,.plats-unifies .plate-card>.photo-signature{box-sizing:border-box;aspect-ratio:1.4;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:8px}
 .plats-unifies figure .plat-sur-creme>img,.plats-unifies .plate-card>.photo-signature>img{width:auto;height:auto;max-width:100%;max-height:100%;min-width:0;margin:0;aspect-ratio:auto;object-fit:fill;border-radius:0}
@@ -388,3 +388,10 @@ repeating-linear-gradient(135deg,#a7523118 0 1px,transparent 1px 7px) 100% 100%/
 
 .plats-unifies .hero-photo:has(.hero-slides){border-radius:20px}
 .plats-unifies .hero-slides{border-radius:14px 14px 6px 6px}
+
+/* Les bouteilles, surtout les bouteilles claires, ne doivent pas absorber la teinte du tissu. */
+.catalogue-studio #boissons .catalogue-photo img:is([src$="coca-cola.webp"],[src$="fanta.webp"],[src$="red-bull.webp"],[src$="bouteille-whisky-verre.webp"]){mix-blend-mode:normal}
+.catalogue-studio #boissons .catalogue-photo img[src$="coca-cola.webp"]{clip-path:polygon(31% 6%,67% 6%,70% 10%,70% 93%,66% 97%,33% 97%,30% 93%,30% 10%)}
+.catalogue-studio #boissons .catalogue-photo img[src$="fanta.webp"]{clip-path:polygon(34% 6%,65% 6%,69% 10%,69% 93%,65% 96%,34% 96%,31% 92%,31% 10%)}
+.catalogue-studio #boissons .catalogue-photo img[src$="red-bull.webp"]{clip-path:polygon(35% 7%,62% 7%,66% 10%,67% 92%,62% 96%,37% 96%,34% 92%,34% 11%)}
+.catalogue-studio #boissons .catalogue-photo img[src$="bouteille-whisky-verre.webp"]{clip-path:polygon(2% 6%,10% 2%,89% 2%,98% 7%,94% 50%,91% 81%,83% 92%,66% 98%,35% 98%,18% 92%,11% 82%,6% 48%)}
