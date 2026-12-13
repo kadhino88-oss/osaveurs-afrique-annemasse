@@ -114,7 +114,7 @@ async function vitrine(req,env,p,origin){
  const social='<nav class="wrap restaurant-social" aria-label="Réseaux sociaux du restaurant"><strong>Suivez O’Saveurs d’Afrique</strong><ul><li><a href="https://www.instagram.com/osaveurdafrique74/">Instagram</a></li><li><a href="https://www.facebook.com/people/Osaveurs-dAfrique-annemasse/100041947853911/">Facebook</a></li><li><a href="https://www.tiktok.com/@touremasso.reine">TikTok</a></li></ul></nav>';
  html=html.replace(/href="((?:\.\.\/)?style\.css)(?:\?v=[^"]*)?"/,'href="$1?v=photos-accueil-cadres-2026"');
  html=html.replace(/<a href="[^"]*informations\/">Informations du site<\/a>/,'<span><a href="/informations/#mentions-legales">Mentions légales</a> · <a href="/informations/#confidentialite">Confidentialité</a> · <a href="/informations/#cookies">Cookies</a></span>');
- html=html.replace('</footer>',social+'<p class="wrap"><a href="/admin/">Espace équipe</a></p></footer>');
+ html=html.replace('</footer>',social+'<p class="wrap"><a href="/admin/">Espace équipe</a> · Propulsé par <a href="https://www.bk-entreprise.com/">BK ENTREPRISE</a></p></footer>');
  const availability=Boolean(env.DB)&&env.PUBLIC_AVAILABILITY==='enabled'&&Boolean(origin);
  html=html.replace('<!--AVAILABILITY_LINK-->',availability?'<section class="wrap sub-section condensed"><h2>Consulter les disponibilités</h2><p>Les places indicatives sont mises à jour par l’équipe. Réservez toujours par téléphone.</p><a class="button clay" href="/disponibilites/">Voir les disponibilités</a></section>':'');
  const headers={...H,'content-type':'text/html; charset=utf-8'};
