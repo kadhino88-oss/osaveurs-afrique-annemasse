@@ -267,3 +267,24 @@ body{background:var(--paper)}
  .catalogue-photo{width:62px;flex-basis:62px;height:55px}
  #boissons .catalogue-photo{width:80px;flex-basis:80px;height:90px}
 }
+
+/* Un bandeau éditorial animé, sans masquer les photos ni les boutons principaux. */
+.saveurs-ticker{background:#723722;color:#fff8e9;border-top:1px solid #a75837;border-bottom:1px solid #a75837}
+.saveurs-ticker-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:5px 0;min-height:54px}
+.saveurs-ticker-window{min-width:0;overflow:hidden}
+.saveurs-ticker-track{display:flex}
+.saveurs-ticker-line{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 0;margin:0;padding:0;list-style:none;color:inherit;font-family:var(--serif);font-size:clamp(1.06rem,1.7vw,1.42rem)}
+.saveurs-ticker-line li{display:inline-flex;align-items:center;gap:clamp(.7rem,2vw,1.7rem);padding-inline-end:clamp(.7rem,2vw,1.7rem)}
+.saveurs-ticker-line li::after{content:"";width:.32em;height:.32em;background:#efbe77;transform:rotate(45deg);flex:none}
+.saveurs-ticker-copy{display:none}
+.saveurs-ticker-pause{width:42px;height:42px;border:1px solid #efc1809c;border-radius:50%;color:inherit;background:#582b1c;cursor:pointer;font-family:var(--sans);font-size:1.02rem}
+.saveurs-ticker-pause:focus-visible{outline:2px solid #fff1b9;outline-offset:2px}
+@keyframes saveurs-defilement{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:no-preference){
+ [data-saveurs-ticker][data-ready="true"] .saveurs-ticker-track{width:max-content;animation:saveurs-defilement 34s linear infinite}
+ [data-saveurs-ticker][data-ready="true"] .saveurs-ticker-line{flex-wrap:nowrap;flex:none;white-space:nowrap}
+ [data-saveurs-ticker][data-ready="true"] .saveurs-ticker-copy{display:flex}
+ [data-saveurs-ticker][data-paused="true"] .saveurs-ticker-track,.saveurs-ticker-window:hover .saveurs-ticker-track{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){.saveurs-ticker-pause{display:none}}
+@media(max-width:600px){.saveurs-ticker-inner{min-height:52px;gap:6px}.saveurs-ticker-pause{width:39px;height:39px}}
