@@ -370,3 +370,19 @@ body{background:var(--paper)}
  #accueil.hero-video .intro>.hero-location{justify-self:start}
  #accueil.hero-video .hero-film-back video{width:100%;mask-image:none}
 }
+
+/* Accueil : mentions posées sur le plan vidéo, sans encadrés de texte. */
+#accueil.hero-video .intro{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(475px,58vh,615px);gap:clamp(.65rem,1.35vw,1.1rem);max-width:none;padding-block:clamp(1.65rem,4vw,3.25rem);text-align:center}
+#accueil.hero-video .intro>h1{width:100%;font-size:clamp(3rem,7.9vw,7.85rem);line-height:1.02}
+#accueil.hero-video .intro>h1 br{display:none}
+#accueil.hero-video .intro>.intro-text{align-self:center;max-width:min(100%,75ch);border:0;border-radius:0;box-shadow:none;background:none;padding:0;margin:0;font-size:clamp(1rem,1.5vw,1.2rem);text-wrap:pretty;text-shadow:0 1px 5px #160b08}
+#accueil.hero-video .intro>.hero-location{align-self:center;padding:0;border:0;border-radius:0;background:none;text-shadow:0 1px 5px #160b08}
+#accueil.hero-video .intro>.actions{align-self:center;justify-content:center;flex-wrap:wrap}
+#accueil.hero-video .intro>.hero-film-control{align-self:center}
+#accueil.hero-video .hero-film-back video{width:100%;mask-image:none;object-position:center 49%}
+#accueil.hero-video .hero-film-back::after{background:linear-gradient(180deg,#21120e92 0%,#21120eac 52%,#21120ed9 100%)}
+@media(max-width:600px){
+ #accueil.hero-video .intro{min-height:clamp(445px,62vh,600px);gap:.85rem;padding:.95rem 0 1.5rem}
+ #accueil.hero-video .intro>h1{font-size:clamp(2.7rem,10vw,4.7rem)}
+ #accueil.hero-video .intro>.intro-text{max-width:39ch}
+}
