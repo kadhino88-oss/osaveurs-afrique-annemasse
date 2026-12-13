@@ -16,7 +16,7 @@ function environment(){
   return{bind(...args){
    const key=[...new Set([...sql.matchAll(/\?(\d+)/g)].map(x=>x[1]))];
    const bound=key.length?[Object.fromEntries(key.map(k=>[k,args[Number(k)-1]]))]:args;
-   return {all:async()=>({results:stmt.all(...bound)}),run:async()=>stmt.run(...bound)};
+   return {all:async()=>({results:stmt.all(...bound)}),run:async()=>{const v=stmt.run(...bound);return {...v,meta:{changes:v.changes}};}};
   }};
  },async batch(items){sqlite.exec('BEGIN');try{const out=[];for(const x of items)out.push(await x.all());sqlite.exec('COMMIT');return out;}catch(e){sqlite.exec('ROLLBACK');throw e;}}};
  const ASSETS={async fetch(req){
@@ -156,4 +156,30 @@ test('Le code DG peut être une phrase de passe ponctuée sans changer le code t
  const code=(await reply.json()).code;
  assert.equal((await login(call,'tablette',pass)).r.status,401);
  assert.equal((await login(call,'tablette',code)).r.status,200);
+});
+
+test('carte : même accès restaurant, modifications persistées et carte publique mise à jour',async t=>{
+ const {call}=await http(t);
+ assert.equal((await call('/api/carte/')).status,401);
+ assert.equal((await call('/admin/carte/')).status,303);
+ const {session}=await login(call,'dg',dgCode);
+ assert.equal((await call('/admin/carte/',{session})).status,200);
+ const menu=await (await call('/api/carte/',{session})).json();
+ assert.equal(menu.items.length,52);
+ const old=menu.items.find(x=>x.name==='Yassa poulet');
+ const change={...old,price:'18,50',name:'Yassa poulet recette de test & famille'};
+ assert.equal((await call('/api/carte/',{data:change,session,headers:{origin:'https://autre.example'}})).status,403);
+ assert.equal((await call('/api/carte/',{data:{...change,photo:'https://autre.example/photo.webp'},session})).status,400);
+ assert.equal((await call('/api/carte/',{data:change,session})).status,200);
+ assert.equal((await call('/api/carte/',{data:change,session})).status,409);
+ const changed=await (await call('/carte/',{session})).text();
+ assert.match(changed,/Yassa poulet recette de test &amp; famille/);
+ assert.match(changed,/18,50 €/);
+ assert.match(await (await call('/',{session})).text(),/Yassa poulet recette de test &amp; famille/);
+ const hide={...change,shown:false,version:1};
+ assert.equal((await call('/api/carte/',{data:hide,session})).status,200);
+ assert.doesNotMatch(await (await call('/carte/',{session})).text(),/Yassa poulet recette de test/);
+ const fresh=await (await call('/api/carte/',{data:{...old,id:null,version:0,name:'Menu test local'},session})).json();
+ assert.equal(fresh.ok,true);
+ assert.match(await (await call('/carte/',{session})).text(),/Menu test local/);
 });

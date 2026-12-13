@@ -4,7 +4,7 @@
 <body><header class="header"><div class="nav wrap"><a class="brand" href="/">O’Saveurs <em>d’Afrique</em></a><a class="button outline" href="/admin/connexion/">Se reconnecter</a></div></header>
 <main class="wrap ops" id="ops" data-mode="staff">
 <p class="eyebrow">ESPACE PRIVÉ · PILOTE ÉQUIPE</p><h1>Planning des tables</h1><p>Paramétrez la salle, puis notez les réservations prises par téléphone. Aucun nom ni numéro de client n’est collecté dans ce pilote.</p>
-<p id="message" role="status" aria-live="polite"></p>
+<section class="ops-card" data-owner-only hidden><h2>Carte du restaurant</h2><p>Mettre à jour les plats, menus, boissons et prix.</p><a href="/admin/carte/" class="button clay">Gérer la carte</a></section><p id="message" role="status" aria-live="polite"></p>
 <section class="ops-card"><h2>Service et réservations</h2>
 <label for="day">Date du service</label><input id="day" name="day" type="date" required>
 <p id="services"></p><ul id="bookings"></ul>
@@ -19,7 +19,7 @@
 <form id="service"><div class="fields"><label>Début <input name="opens" type="time" value="11:00" required></label><label>Fin <input name="closes" type="time" value="01:00" required></label><label class="tick"><input name="closeNext" type="checkbox" checked> Fin le lendemain</label><label>Durée à table (min) <input name="duration" type="number" min="30" max="240" value="90" required></label></div><button class="button clay" type="submit">Ouvrir le service à cette date</button></form></section>
 <section class="ops-card" data-owner-only hidden><h2>Durée standard</h2><p>Pour les prochains créneaux du planning régulier. Les réservations déjà enregistrées gardent leur heure de fin.</p>
 <form id="duration-default"><label>Durée (min) <input type="number" name="duration" min="30" max="240" value="90" required></label><button class="button clay" type="submit">Enregistrer la durée standard</button></form></section>
-<section class="ops-card" data-owner-only hidden><h2>Accès de la tablette</h2><p>La direction peut générer un nouveau code. Le code précédent et les sessions déjà ouvertes sur la tablette cessent de fonctionner.</p>
+<section class="ops-card" hidden><h2>Accès de la tablette</h2><p>La direction peut générer un nouveau code. Le code précédent et les sessions déjà ouvertes sur la tablette cessent de fonctionner.</p>
 <button type="button" class="button clay" id="issue-code">Générer un code tablette</button><p id="issued" hidden><strong>À remettre au restaurant en privé, affiché une fois :</strong><br><output id="new-code"></output></p></section>
 <section class="ops-card"><h2>Session</h2><button type="button" class="button plain" id="sign-out">Se déconnecter</button></section>
 <noscript><p>Activez JavaScript pour consulter et modifier le planning.</p></noscript>

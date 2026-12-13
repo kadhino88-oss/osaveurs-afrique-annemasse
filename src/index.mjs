@@ -1,3 +1,4 @@
+import { renderMenu, menuApi } from './site-menu.mjs';
 import booking from './booking.mjs';
 const H={
  'cache-control':'no-store, private','x-content-type-options':'nosniff','x-robots-tag':'noindex, nofollow',
@@ -103,6 +104,11 @@ async function vitrine(req,env,p,origin){
  const upstream=await env.ASSETS.fetch(new Request(new URL('/vitrine'+p+'index.html',req.url),{method:'GET'}));
  if(!upstream.ok)return json({error:'Page introuvable.'},404);
  let html=await upstream.text();
+ if(p==='/carte/')html=await renderMenu(html,env.DB);
+ if(p==='/'&&env.DB){
+  const base=await env.ASSETS.fetch(new Request(new URL('/vitrine/carte/index.html',req.url)));
+  if(base.ok)html=await renderMenu(html,env.DB,await base.text());
+ }
  const site=origin||new URL(req.url).origin;
  html=html.replaceAll('__SITE_ORIGIN__',site);
  const social='<nav class="wrap restaurant-social" aria-label="Réseaux sociaux du restaurant"><strong>Suivez O’Saveurs d’Afrique</strong><ul><li><a href="https://www.instagram.com/osaveurdafrique74/">Instagram</a></li><li><a href="https://www.facebook.com/people/Osaveurs-dAfrique-annemasse/100041947853911/">Facebook</a></li><li><a href="https://www.tiktok.com/@touremasso.reine">TikTok</a></li></ul></nav>';
@@ -128,6 +134,15 @@ export default {async fetch(req,env){
   const publicAvailability=Boolean(env.DB)&&Boolean(publicSite)&&env.PUBLIC_AVAILABILITY==='enabled';
   if(!env.DB&&(p.startsWith('/auth/')||p.startsWith('/api/reservations/')||p==='/admin/'||p==='/admin/connexion/'||p==='/disponibilites/'))return json({error:'Planning indisponible. Réservez par téléphone.'},503);
   if(p.startsWith('/auth/'))return await auth(req,env,url);
+  if(p==='/api/carte/'||p==='/admin/carte/'||p==='/admin-carte.js'){
+   if(!env.DB)return json({error:'Gestion de la carte indisponible.'},503);
+   const actor=await session(req,env);
+   if(!actor)return p==='/admin/carte/'?redirect('/admin/connexion/'):json({error:'Connexion requise.'},401);
+   if(actor.role!=='dg')return json({error:'Utilisez le mot de passe commun du restaurant.'},403);
+   if(p==='/api/carte/')return await menuApi(req,env,json);
+   if(req.method!=='GET'&&req.method!=='HEAD')return json({error:'Méthode non autorisée.'},405);
+   return await asset(req,env,p==='/admin/carte/'?'/admin-carte.html':'/admin-carte.js');
+  }
   if(p.startsWith('/api/reservations/')){
    const actor=await session(req,env);
    if(!actor&&!(p==='/api/reservations/disponibilites'&&publicAvailability))return json({error:'Connexion requise.'},401);
