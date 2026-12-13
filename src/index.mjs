@@ -115,7 +115,7 @@ async function vitrine(req,env,p,origin){
  html=html.replace(/href="((?:\.\.\/)?style\.css)(?:\?v=[^"]*)?"/,'href="$1?v=studio-accueil-2026"');
  html=html.replace(/<footer class="footer">[\s\S]*?<\/footer>/,()=>p==='/'?footer.replace('</footer>','<details class="wrap footer-motion"><summary>Préférences d’affichage</summary><button type="button" data-film-control hidden>Mettre la vidéo en pause</button></details></footer>'):footer);
  const availability=Boolean(env.DB)&&env.PUBLIC_AVAILABILITY==='enabled'&&Boolean(origin);
- html=html.replace('<!--AVAILABILITY_LINK-->',availability?'<section class="wrap sub-section condensed"><h2>Consulter les disponibilités</h2><p>Les places indicatives sont mises à jour par l’équipe. Réservez toujours par téléphone.</p><a class="button clay" href="/disponibilites/">Voir les disponibilités</a></section>':'');
+ html=html.replace('<!--AVAILABILITY_LINK-->',availability?'<section class="wrap sub-section condensed"><h2>Consulter les disponibilités</h2><p>Choisissez la date et le nombre de personnes pour consulter les créneaux. Appelez ensuite le restaurant pour confirmer votre table.</p><a class="button clay" href="/disponibilites/">Voir les disponibilités</a></section>':'');
  const headers={...H,'content-type':'text/html; charset=utf-8'};
  if(origin){
   delete headers['x-robots-tag'];
@@ -164,7 +164,7 @@ export default {async fetch(req,env){
    const page=await asset(req,env,'/disponibilites.html');
    if(!publicAvailability||req.method==='HEAD')return page;
    let html=await page.text();
-   html=html.replace('APERÇU PRIVÉ · PLANNING PILOTE','DISPONIBILITÉS INDICATIVES').replace('Cette vue reflète le planning pilote partagé.','Ces places sont indiquées à titre informatif.');
+   html=html.replace('APERÇU PRIVÉ · PLANNING PILOTE','DISPONIBILITÉS INDICATIVES').replace('Cette vue reflète le planning pilote partagé.','Ces créneaux sont calculés d’après le planning renseigné par le restaurant et peuvent évoluer.');
    return new Response(html,{status:page.status,headers:page.headers});
   }
   if(!p.endsWith('/')&&routes.has(p+'/'))return redirect(p+'/');

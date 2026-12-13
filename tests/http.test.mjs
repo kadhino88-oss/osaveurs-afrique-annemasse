@@ -137,7 +137,16 @@ test('seven vitrine pages and /admin use one origin; private preview stays gated
  assert.doesNotMatch(sitemap,/admin/);
  assert.equal((await request('/assets/carte/tchepe-du-restaurant.webp')).status,200);
  assert.equal((await request('/disponibilites/')).status,303);
- assert.equal((await request('/disponibilites/',{...published,PUBLIC_AVAILABILITY:'enabled'})).status,200);
+ const active={...published,PUBLIC_AVAILABILITY:'enabled'};
+ assert.equal((await request('/disponibilites/',active)).status,200);
+ assert.match(await (await request('/reserver/',active)).text(),/href="\/disponibilites\//);
+ assert.equal((await boot(call,dg.session)).status,200);
+ const publicSlots=await request(api+'/disponibilites?jour='+day+'&personnes=4',active);
+ assert.equal(publicSlots.status,200);
+ const slots=await publicSlots.json();
+ assert.deepEqual(Object.keys(slots).sort(),['day','slots']);assert.ok(slots.slots.length>0);
+ assert.ok(slots.slots.every(s=>Object.keys(s).sort().join(',')==='available,start'));
+ assert.equal((await request(staff+'/planning?jour='+day,active)).status,401);
  const bad=await request('/',{...published,SITE_ORIGIN:'https://other.invalid'});
  assert.equal(bad.status,303);
 });

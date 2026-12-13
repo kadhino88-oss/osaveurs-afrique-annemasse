@@ -5,6 +5,8 @@
  const staff=root.dataset.mode==='staff';
  const prefix='/api/reservations';
  const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const parisClock=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ const previousDay=(d)=>{const date=new Date(d+'T12:00:00Z');date.setUTCDate(date.getUTCDate()-1);return date.toISOString().slice(0,10);};
  const minutes=(value)=>{if(!/^\d{2}:\d{2}$/.test(value))return NaN;const [h,m]=value.split(':').map(Number);return h*60+m;};
  const clock=(m)=>[Math.floor((m%1440)/60),m%60].map(x=>String(x).padStart(2,'0')).join(':');
  const hhmm=(m)=>clock(m)+(m>=1440?' (lendemain)':'');
@@ -12,9 +14,10 @@
  const tell=(s)=>{if(status.textContent!==s)status.textContent=s;};
  let token=0, editing=null, inflight=false, bookingAttempt=null;
  day.value=now;
+ if(!staff)day.min=minutes(parisClock.format(new Date()))<60?previousDay(now):now;
  async function api(url,body){
   const response=await fetch(prefix+url,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),cache:'no-store'});
-  if(response.status===401){window.location.assign('/admin/connexion/');throw new Error('Session terminée.');}
+  if(response.status===401){if(staff)window.location.assign('/admin/connexion/');throw new Error(staff?'Session terminée.':'Créneaux indisponibles en ligne. Appelez le restaurant.');}
   if(!response.headers.get('content-type')?.includes('application/json'))throw new Error('Planning non configuré ou accès expiré.');
   const data=await response.json(); if(!response.ok)throw new Error(data.error||'Planning indisponible.');
   return data;
@@ -31,8 +34,12 @@
     if(guests>8){q('#slots').replaceChildren();tell('Pour plus de 8 personnes ou un événement, contactez le restaurant. Les grandes tables se préparent sur demande.');return;}
     const data=await api('/disponibilites?jour='+encodeURIComponent(d)+'&personnes='+guests);
     if(n!==token)return;
-    q('#slots').replaceChildren(...data.slots.map(({start,available})=>{const row=node('li','');row.append(node('span',hhmm(start)),node('strong',available?'Disponible en aperçu':'Complet',available?'is-ready':'is-full'));return row;}));
-    tell(data.slots.length?'':'Aucun service programmé à cette date dans le pilote. Vérifiez par téléphone.');
+    const timestamp=new Date();
+    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(timestamp);
+    const current=minutes(parisClock.format(timestamp));
+    const upcoming=data.slots.filter(({start})=>d>today||(d===today&&start>=current)||(d===previousDay(today)&&start>=1440+current));
+    q('#slots').replaceChildren(...upcoming.map(({start,available})=>{const row=node('li','');row.append(node('span',hhmm(start)),node('strong',available?'Disponible selon le planning':'Complet',available?'is-ready':'is-full'));return row;}));
+    tell(upcoming.length?'':'Aucun créneau à venir pour cette date. Essayez une autre date ou appelez le restaurant.');
     return;
    }
    const data=await api('/equipe/planning?jour='+encodeURIComponent(d));

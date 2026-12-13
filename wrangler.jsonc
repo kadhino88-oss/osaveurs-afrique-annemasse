@@ -23,6 +23,6 @@
   "vars": {
     "SITE_ORIGIN": "https://osaveurs-afrique-annemasse.kadhino88.workers.dev",
     "VITRINE_PUBLIC": "enabled",
-    "PUBLIC_AVAILABILITY": "disabled"
+    "PUBLIC_AVAILABILITY": "enabled"
   }
 }
