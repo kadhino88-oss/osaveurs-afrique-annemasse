@@ -395,3 +395,100 @@ repeating-linear-gradient(135deg,#a7523118 0 1px,transparent 1px 7px) 100% 100%/
 .catalogue-studio #boissons .catalogue-photo img[src$="fanta.webp"]{clip-path:polygon(34% 6%,65% 6%,69% 10%,69% 93%,65% 96%,34% 96%,31% 92%,31% 10%)}
 .catalogue-studio #boissons .catalogue-photo img[src$="red-bull.webp"]{clip-path:polygon(35% 7%,62% 7%,66% 10%,67% 92%,62% 96%,37% 96%,34% 92%,34% 11%)}
 .catalogue-studio #boissons .catalogue-photo img[src$="bouteille-whisky-verre.webp"]{clip-path:polygon(2% 6%,10% 2%,89% 2%,98% 7%,94% 50%,91% 81%,83% 92%,66% 98%,35% 98%,18% 92%,11% 82%,6% 48%)}
+
+/* Indigo validé : ombre douce sous le produit, tissu uniquement au bord inférieur. */
+:root{--studio-indigo:#303951;--studio-indigo-light:#515c72}
+.food-edge-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.plat-sur-creme,.hero-slides,.plate-card>.photo-signature,.subhero .photo-signature),
+.catalogue-studio #boissons .catalogue-photo,
+.catalogue-studio .sauce-photo .plat-sur-creme{
+ --kita-band:11%;
+ background:
+ radial-gradient(ellipse at center,#19182377 8%,#22283e42 39%,#242b4100 72%) center 78%/70% 17% no-repeat,
+ radial-gradient(ellipse at 45% 38%,var(--studio-indigo-light),var(--studio-indigo)) top/100% calc(100% - var(--kita-band)) no-repeat,
+ url('/assets/nappe-kita.svg') center bottom/auto 128px repeat;
+ border-color:#b9966d;
+}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.plat-sur-creme,.hero-slides,.plate-card>.photo-signature,.subhero .photo-signature)::before,
+.catalogue-studio #boissons .catalogue-photo::before,
+.catalogue-studio .sauce-photo .plat-sur-creme::before{
+ content:"";position:absolute;inset:auto 0 var(--kita-band);height:2px;
+ background:#e6b16d;pointer-events:none;z-index:-1;
+}
+.catalogue-studio .catalogue-photo,.catalogue-studio #boissons .catalogue-photo{background-size:70% 17%,100% calc(100% - var(--kita-band)),96px 64px}
+.plats-unifies .hero-slides{background-size:70% 16%,100% calc(100% - var(--kita-band)),192px 128px}
+.plats-unifies .hero-photo .hero-slide,.plats-unifies .hero-photo .hero-slide.is-current{top:46.5%;max-height:86%}
+:is(.catalogue-studio,.plats-unifies) .plate-card>.photo-signature>img{translate:0 -3%;max-height:88%}
+:is(.catalogue-studio,.plats-unifies) .plat-sur-creme>img{translate:0 -2%}
+@supports (mask-image:url("#food-edge-1")){
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/bouteille-sprite.webp"]{mask-image:url("#food-edge-1");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/bouteille-top-ananas.webp"]{mask-image:url("#food-edge-2");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/bouteille-guinness.webp"]{mask-image:url("#food-edge-3");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/bouteille-heineken.webp"]{mask-image:url("#food-edge-4");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/bouteille-desperados.webp"]{mask-image:url("#food-edge-5");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/bouteille-chivas.webp"]{mask-image:url("#food-edge-6");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/bouteille-jack.webp"]{mask-image:url("#food-edge-7");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/bouteille-jack-demi.webp"]{mask-image:url("#food-edge-8");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/bouteille-absolut-70cl.webp"]{mask-image:url("#food-edge-9");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/jus-gingembre.webp"]{mask-image:url("#food-edge-10");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/jus-bissap.webp"]{mask-image:url("#food-edge-11");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-pastels.webp"]{mask-image:url("#food-edge-12");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/samoussa.webp"]{mask-image:url("#food-edge-13");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-gesiers-poulet.webp"]{mask-image:url("#food-edge-14");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/ailes-poulet.webp"]{mask-image:url("#food-edge-15");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-tchepe-poisson.webp"]{mask-image:url("#food-edge-16");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-tchepe-viande.webp"]{mask-image:url("#food-edge-17");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/yassa-poulet.webp"]{mask-image:url("#food-edge-18");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/yassa-poisson.webp"]{mask-image:url("#food-edge-19");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/mafe-poulet.webp"]{mask-image:url("#food-edge-20");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/mafe-poisson.webp"]{mask-image:url("#food-edge-21");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-spaghetti-gesiers.webp"]{mask-image:url("#food-edge-22");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-sauce-simple.webp"]{mask-image:url("#food-edge-23");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/sauce-foutou.webp"]{mask-image:url("#food-edge-24");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/sauce-riz-instagram.webp"]{mask-image:url("#food-edge-25");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-soupe-tripes.webp"]{mask-image:url("#food-edge-26");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-soupe-pintade.webp"]{mask-image:url("#food-edge-27");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-soupe-machoiron.webp"]{mask-image:url("#food-edge-28");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-poulet-braise.webp"]{mask-image:url("#food-edge-29");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-tilapia-braise.webp"]{mask-image:url("#food-edge-30");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-tilapia-grille.webp"]{mask-image:url("#food-edge-31");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-capitaine-braise.webp"]{mask-image:url("#food-edge-32");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/capitaine-grille.webp"]{mask-image:url("#food-edge-33");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-pintade-braisee.webp"]{mask-image:url("#food-edge-34");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/garba-thon.webp"]{mask-image:url("#food-edge-35");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/choukouya.webp"]{mask-image:url("#food-edge-36");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-attieke.webp"]{mask-image:url("#food-edge-37");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/alloco.webp"]{mask-image:url("#food-edge-38");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-riz-blanc.webp"]{mask-image:url("#food-edge-39");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-chikwangue.webp"]{mask-image:url("#food-edge-40");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-igname.webp"]{mask-image:url("#food-edge-41");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-foutou.webp"]{mask-image:url("#food-edge-42");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-riz-de-tchepe.webp"]{mask-image:url("#food-edge-43");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-oignon-piment.webp"]{mask-image:url("#food-edge-44");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-menu-enfant.webp"]{mask-image:url("#food-edge-45");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-degue.webp"]{mask-image:url("#food-edge-46");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/illustration-tarte-citron.webp"]{mask-image:url("#food-edge-47");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/pastels-croustillants.webp"]{mask-image:url("#food-edge-48");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/tchepe-du-restaurant.webp"]{mask-image:url("#food-edge-49");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/table.webp"]{mask-image:url("#food-edge-50");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/fb-table-a-partager.webp"]{mask-image:url("#food-edge-51");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/fb-table-grillades.webp"]{mask-image:url("#food-edge-52");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/fb-sauce-table.webp"]{mask-image:url("#food-edge-53");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/fb-tables-riz-poisson.webp"]{mask-image:url("#food-edge-54");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/fb-tablee-couleurs.webp"]{mask-image:url("#food-edge-55");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/fb-assiette-garnie.webp"]{mask-image:url("#food-edge-56");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/fb-poisson-riz.webp"]{mask-image:url("#food-edge-57");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/fb-foutou-sauce.webp"]{mask-image:url("#food-edge-58");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/grill.webp"]{mask-image:url("#food-edge-59");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/sauce.webp"]{mask-image:url("#food-edge-60");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/assiette-tiktok.webp"]{mask-image:url("#food-edge-61");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/table-pour-reserver.webp"]{mask-image:url("#food-edge-62");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/service-au-restaurant.webp"]{mask-image:url("#food-edge-63");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/assiette-poisson-maison.webp"]{mask-image:url("#food-edge-64");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/sauce-maison.webp"]{mask-image:url("#food-edge-65");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/detail.webp"]{mask-image:url("#food-edge-66");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/coca-cola.webp"]{mask-image:url("#food-edge-67");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/fanta.webp"]{mask-image:url("#food-edge-68");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/red-bull.webp"]{mask-image:url("#food-edge-69");mask-mode:alpha;}
+:is(.catalogue-studio,.plats-unifies) :is(.catalogue-photo,.photo-signature,.hero-slides)>img[src$="/bouteille-whisky-verre.webp"]{mask-image:url("#food-edge-70");mask-mode:alpha;}
+}
