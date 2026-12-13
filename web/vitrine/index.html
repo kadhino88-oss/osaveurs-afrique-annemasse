@@ -13,7 +13,7 @@
 {"@context":"https://schema.org","@type":"Restaurant","name":"O’Saveurs d’Afrique","servesCuisine":"Cuisine africaine","telephone":"+33 4 50 80 78 13","address":{"@type":"PostalAddress","streetAddress":"14 B rue du Commerce","addressLocality":"Annemasse","postalCode":"74100","addressCountry":"FR"},"hasMenu":"__SITE_ORIGIN__/carte/","acceptsReservations":true,"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"01:00"},"hasMap":"https://www.google.com/maps/search/?api=1&query=O%27Saveurs+d%27Afrique%2C+14+B+rue+du+Commerce%2C+74100+Annemasse"}
 </script>
 <script src="/ambiance.js?v=fetes2026" defer></script></head>
-<body>
+<body class="plats-unifies">
 <a href="#contenu" class="skip">Aller au contenu</a>
 
 <header class="header">
@@ -37,12 +37,12 @@
 </div>
 <figure class="hero-photo" data-carousel aria-label="Plats du restaurant en images">
 <div class="hero-slides">
-<img class="hero-slide is-current" src="assets/table.webp" alt="Assiette, alloco et sauces photographiés par le restaurant" width="961" height="640" fetchpriority="high" data-caption="À la table d’O’Saveurs d’Afrique">
-<img class="hero-slide fb-table-share" src="assets/fb-table-a-partager.webp" alt="Une table du restaurant avec plats en sauce, accompagnements et boissons" width="759" height="1350" loading="lazy" decoding="async" data-caption="Plusieurs assiettes à partager" aria-hidden="true">
-<img class="hero-slide fb-table-grill" src="assets/fb-table-grillades.webp" alt="Poissons grillés garnis, accompagnements et jus sur une table du restaurant" width="960" height="957" loading="lazy" decoding="async" data-caption="Poissons grillés et accompagnements" aria-hidden="true">
-<img class="hero-slide fb-table-sauce" src="assets/fb-sauce-table.webp" alt="Un plat en sauce et son accompagnement sur une table aux couleurs vives" width="720" height="960" loading="lazy" decoding="async" data-caption="Un plat en sauce, servi à table" aria-hidden="true">
+<img class="hero-slide is-current" src="assets/carte/yassa-poisson.webp" width="420" height="434" alt="Une assiette de yassa au poisson"  data-caption="Yassa au poisson" fetchpriority="high">
+<img class="hero-slide" src="assets/carte/choukouya.webp" width="600" height="500" alt="Une assiette de choukouya et ses accompagnements"  data-caption="Choukouya et accompagnements" aria-hidden="true" loading="lazy" decoding="async">
+<img class="hero-slide" src="assets/carte/garba-thon.webp" width="445" height="510" alt="Une assiette de garba au thon"  data-caption="Garba au thon" aria-hidden="true" loading="lazy" decoding="async">
+<img class="hero-slide" src="assets/fb-sauce-table.webp" width="720" height="960" alt="Un plat en sauce, photo du restaurant"  data-caption="Un plat en sauce, servi à table" aria-hidden="true" loading="lazy" decoding="async">
 </div>
-<figcaption><span data-slide-caption>À la table d’O’Saveurs d’Afrique</span><a href="https://www.facebook.com/people/Osaveurs-dAfrique-annemasse/100041947853911/?sk=photos">Photos du restaurant</a></figcaption>
+<figcaption><span data-slide-caption>Yassa au poisson</span><a href="https://www.facebook.com/people/Osaveurs-dAfrique-annemasse/100041947853911/?sk=photos">Voir le restaurant sur Facebook</a></figcaption>
 <div class="carousel-controls" hidden aria-label="Défilement des photos">
  <button type="button" data-slide-prev aria-label="Photo précédente">←</button>
  <button type="button" data-slide-next aria-label="Photo suivante">→</button>
@@ -64,14 +64,14 @@
  <div class="food-live-layout">
   <figure class="food-live-reel"><video controls muted playsinline preload="none" width="400" height="486" poster="/assets/fb-assiettes-video-affiche.webp" aria-label="Vidéo sans son : présentation des assiettes du restaurant"><source src="/assets/fb-assiettes-en-video.mp4" type="video/mp4"></video><figcaption>Les assiettes en mouvement · <a href="https://www.facebook.com/reel/1337949334215991/">Voir le réel original</a></figcaption></figure>
   <div class="food-live-photos">
-<figure class="live-food-rice"><span class="photo-signature"><img src="/assets/fb-tables-riz-poisson.webp" width="760" height="398" loading="lazy" decoding="async" alt="Trois assiettes de riz garnies de poisson"></span><figcaption>Riz et poisson</figcaption></figure>
-<figure class="live-food-table"><span class="photo-signature"><img src="/assets/fb-tablee-couleurs.webp" width="638" height="850" loading="lazy" decoding="async" alt="Plats et accompagnements sur une table colorée"></span><figcaption>Une table pleine de couleurs</figcaption></figure>
-<figure class="live-food-plate"><span class="photo-signature"><img src="/assets/fb-assiette-garnie.webp" width="407" height="850" loading="lazy" decoding="async" alt="Riz, crudités et grillade dans une assiette en bois"></span><figcaption>Une assiette généreuse</figcaption></figure>
-<figure class="live-food-fish"><span class="photo-signature"><img src="/assets/fb-poisson-riz.webp" width="638" height="850" loading="lazy" decoding="async" alt="Poisson entier avec riz, crudités et sauces"></span><figcaption>Poisson entier et riz</figcaption></figure>
-<figure class="live-food-sauce"><span class="photo-signature"><img src="/assets/fb-foutou-sauce.webp" width="464" height="850" loading="lazy" decoding="async" alt="Foutou servi à côté d’un bol de sauce"></span><figcaption>Foutou et sauce</figcaption></figure>
+<figure class="live-food-rice"><span class="photo-signature plat-sur-creme"><img src="/assets/fb-tables-riz-poisson.webp" width="760" height="398" loading="lazy" decoding="async" alt="Trois assiettes de riz garnies de poisson"></span><figcaption>Riz et poisson</figcaption></figure>
+<figure class="live-food-table"><span class="photo-signature plat-sur-creme"><img src="/assets/carte/alloco.webp" alt="Alloco servi avec une sauce" loading="lazy" decoding="async"></span><figcaption>Alloco et sa sauce</figcaption></figure>
+<figure class="live-food-plate"><span class="photo-signature plat-sur-creme"><img src="/assets/fb-assiette-garnie.webp" width="407" height="850" loading="lazy" decoding="async" alt="Riz, crudités et grillade dans une assiette en bois"></span><figcaption>Une assiette généreuse</figcaption></figure>
+<figure class="live-food-fish"><span class="photo-signature plat-sur-creme"><img src="/assets/fb-poisson-riz.webp" width="638" height="850" loading="lazy" decoding="async" alt="Poisson entier avec riz, crudités et sauces"></span><figcaption>Poisson entier et riz</figcaption></figure>
+<figure class="live-food-sauce"><span class="photo-signature plat-sur-creme"><img src="/assets/fb-foutou-sauce.webp" width="464" height="850" loading="lazy" decoding="async" alt="Foutou servi à côté d’un bol de sauce"></span><figcaption>Foutou et sauce</figcaption></figure>
   </div>
  </div>
- <p class="photo-credit">Photos et vidéo : <a href="https://www.facebook.com/people/Osaveurs-dAfrique-annemasse/100041947853911/?sk=photos">O’Saveurs d’Afrique sur Facebook</a>.</p>
+ <p class="photo-credit">Photos du restaurant. Vidéo : <a href="https://www.facebook.com/people/Osaveurs-dAfrique-annemasse/100041947853911/?sk=photos">O’Saveurs d’Afrique sur Facebook</a>.</p>
 </section>
 <section class="menu wrap" id="carte" aria-labelledby="menu-title">
 <div class="section-title">
@@ -99,7 +99,7 @@
 </details>
 <div class="menu-bottom"><a href="carte/" class="button clay">Voir la carte complète</a><p>Extrait de la carte. Pour confirmer les prix et les plats disponibles, appelez le restaurant.</p></div>
 </div>
-<div class="food-photos"><figure><span class="photo-signature"><img loading="lazy" decoding="async" width="650" height="850" src="assets/grill.webp" alt="Un plat de poisson garni, photographié par le restaurant"></span><figcaption>Les grillades</figcaption></figure><figure><span class="photo-signature"><img loading="lazy" decoding="async" width="700" height="850" src="assets/sauce.webp" alt="Plat en sauce et accompagnements de la galerie du restaurant"></span><figcaption>Les plats en sauce</figcaption></figure></div>
+<div class="food-photos"><figure><span class="photo-signature plat-sur-creme"><img src="/assets/assiette-poisson-maison.webp" alt="Poisson et riz sur une assiette en bois du restaurant" loading="lazy" decoding="async"></span><figcaption>Les grillades</figcaption></figure><figure><span class="photo-signature plat-sur-creme"><img loading="lazy" decoding="async" width="700" height="850" src="assets/sauce.webp" alt="Plat en sauce et accompagnements de la galerie du restaurant"></span><figcaption>Les plats en sauce</figcaption></figure></div>
 </div>
 </section>
 <section class="wrap sub-section home-proof" aria-labelledby="choisir"><div class="section-title"><div><p class="eyebrow"><span></span> POURQUOI CHOISIR CETTE TABLE</p><h2 id="choisir">Trois bonnes raisons<br>de passer à table.</h2></div><p>Des plats que l’on vient retrouver, des assiettes à composer et une adresse pour se réunir.</p></div><div class="card-grid craft"><article><h3>Les classiques africains</h3><p>Tchèpe rouge au poisson ou à la viande, yassa et mafé, à découvrir sur la carte.</p></article><article><h3>Le choix des grillades</h3><p>Poulet braisé, tilapia et capitaine, à accompagner d’attiéké, d’alloco ou de foutou selon vos envies.</p></article><article><h3>Le goût des grandes tablées</h3><p>Un repas entre amis, un anniversaire ou un buffet. La salle et le service traiteur s’adaptent à votre occasion, sur demande.</p></article></div><a class="button plain" href="restaurant/">Découvrir le restaurant</a></section><section id="evenements" class="events">

@@ -93,7 +93,7 @@ async function auth(req,env,url){
  }
  return json({error:'Page introuvable.'},404);
 }
-const safeAssets=new Set(['/style.css','/planning.css','/planning.js','/login.js','/ambiance.js','/app.webmanifest','/service-worker.js','/tablette-192.png','/tablette-512.png','/assets/fraunces.ttf','/assets/manrope.ttf','/assets/manrope-bold.ttf','/hors-ligne.html']);
+const safeAssets=new Set(['/assets/nappe-baoule.svg','/style.css','/planning.css','/planning.js','/login.js','/ambiance.js','/app.webmanifest','/service-worker.js','/tablette-192.png','/tablette-512.png','/assets/fraunces.ttf','/assets/manrope.ttf','/assets/manrope-bold.ttf','/hors-ligne.html']);
 const routes=new Set(['/','/restaurant/','/carte/','/reserver/','/traiteur/','/contact/','/informations/']);
 const publicOrigin=(env,origin)=>{
  if(env.VITRINE_PUBLIC!=='enabled'||typeof env.SITE_ORIGIN!=='string')return null;
@@ -106,7 +106,7 @@ async function vitrine(req,env,p,origin){
  const site=origin||new URL(req.url).origin;
  html=html.replaceAll('__SITE_ORIGIN__',site);
  const social='<nav class="wrap restaurant-social" aria-label="Réseaux sociaux du restaurant"><strong>Suivez O’Saveurs d’Afrique</strong><ul><li><a href="https://www.instagram.com/osaveurdafrique74/">Instagram</a></li><li><a href="https://www.facebook.com/people/Osaveurs-dAfrique-annemasse/100041947853911/">Facebook</a></li><li><a href="https://www.tiktok.com/@touremasso.reine">TikTok</a></li></ul></nav>';
- html=html.replace(/href="((?:\.\.\/)?style\.css)(?:\?v=[^"]*)?"/,'href="$1?v=studio-creme-2026b"');
+ html=html.replace(/href="((?:\.\.\/)?style\.css)(?:\?v=[^"]*)?"/,'href="$1?v=nappe-baoule-2026"');
  html=html.replace('</footer>',social+'<p class="wrap"><a href="/admin/">Espace équipe</a></p></footer>');
  const availability=Boolean(env.DB)&&env.PUBLIC_AVAILABILITY==='enabled'&&Boolean(origin);
  html=html.replace('<!--AVAILABILITY_LINK-->',availability?'<section class="wrap sub-section condensed"><h2>Consulter les disponibilités</h2><p>Les places indicatives sont mises à jour par l’équipe. Réservez toujours par téléphone.</p><a class="button clay" href="/disponibilites/">Voir les disponibilités</a></section>':'');
