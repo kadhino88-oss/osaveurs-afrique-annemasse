@@ -165,7 +165,8 @@ test('carte : même accès restaurant, modifications persistées et carte publiq
  const {session}=await login(call,'dg',dgCode);
  assert.equal((await call('/admin/carte/',{session})).status,200);
  const menu=await (await call('/api/carte/',{session})).json();
- assert.equal(menu.items.length,52);
+ assert.equal(menu.items.length,53);
+ assert.equal(menu.items.find(x=>x.id==='plat-eau-bouteille')?.price,'2');
  const old=menu.items.find(x=>x.name==='Yassa poulet');
  const change={...old,price:'18,50',name:'Yassa poulet recette de test & famille'};
  assert.equal((await call('/api/carte/',{data:change,session,headers:{origin:'https://autre.example'}})).status,403);
