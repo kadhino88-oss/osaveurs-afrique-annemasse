@@ -316,3 +316,19 @@ body{background:var(--paper)}
 .food-photos figure>.photo-signature{position:absolute;inset:0;border:0;border-radius:inherit}
 .food-photos figure>.photo-signature>img{width:100%;height:100%}
 .food-photos figcaption{z-index:3}
+
+/* Pied de page partagé : groupes alignés et crédit distinct. */
+.footer>.footer-grid{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));align-items:start;gap:clamp(1rem,3vw,2.8rem);justify-content:normal}
+.footer-grid>*{min-width:0}
+.footer-grid h2{font-family:inherit;font-size:1rem;font-weight:800;line-height:1.3;color:#ffd6ac;margin:0 0 .65rem}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
+.footer-grid li a,.footer-location>a:not(.brand),.footer-bottom a{font-size:.92rem;text-underline-offset:.23em;overflow-wrap:anywhere}
+.footer-grid li a{display:inline-flex;align-items:center;min-height:32px}
+.footer-grid a:hover,.footer-bottom a:hover{color:#ffc49c}
+.footer-location .brand{display:flex;flex-wrap:wrap;row-gap:.3rem;margin-bottom:.65rem}
+.footer-location address{font-style:normal;font-size:.92rem;line-height:1.55;margin-bottom:.3rem}
+.footer>.footer-bottom{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.55rem 1.25rem;border-top:1px solid #ac806463;margin:1.3rem auto 0;padding-top:.85rem}
+.footer-bottom p{margin:0}
+.footer-bottom p:last-child a{font-weight:800}
+@media(max-width:760px){.footer>.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem 1rem}.footer-location{grid-column:1/-1}.footer-grid li a{min-height:38px}}
+@media(max-width:350px){.footer>.footer-bottom{align-items:flex-start;flex-direction:column}}
