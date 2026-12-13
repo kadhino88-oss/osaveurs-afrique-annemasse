@@ -14,7 +14,7 @@
     };
     const schedule = () => {
       clearInterval(timer);
-      if (!paused && !hovering && !focused && visible && !document.hidden) timer = setInterval(() => display(i+1),6500);
+      if (!paused && !hovering && !focused && visible && !document.hidden) timer = setInterval(() => display(i+1),5200);
     };
     const sync = () => { toggle.textContent = paused ? 'Reprendre' : 'Pause'; schedule(); };
     carousel.querySelector('[data-slide-prev]').onclick = () => { display(i-1); paused=true; sync(); };

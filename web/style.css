@@ -198,3 +198,17 @@ body{background:var(--paper)}
  .festive-lights i{animation:festive-spark 3.5s var(--delay) ease-in-out}
 }
 @media(max-width:620px){.restaurant-map .map-address{padding:13px}.restaurant-map iframe{height:255px}.hero .festive-lights i:nth-child(2){--x:88%;--y:67%}}
+
+/* Le mouvement reste lié aux gestes ; les boutons ne fuient pas sous le doigt. */
+@keyframes festive-invite{0%,100%{translate:0 0}45%{translate:0 -3px}}
+@keyframes festive-photo{from{scale:1.035}to{scale:1}}
+@media(prefers-reduced-motion:no-preference){
+ .header .top-action,.hero .actions .button,.subhero .actions .button,.map-address .button{transition:translate .22s ease,box-shadow .22s ease,background-color .22s ease}
+ .hero .actions .warm{animation:festive-invite 1.05s .5s ease-in-out 2}
+ .hero-photo .hero-slide.is-current:not(:first-child){animation:festive-photo .85s ease-out both}
+ .header .top-action:focus-visible,.hero .actions .button:focus-visible,.subhero .actions .button:focus-visible,.map-address .button:focus-visible{translate:0 -2px;box-shadow:0 5px 14px #71372230}
+ .header .top-action:active,.hero .actions .button:active,.subhero .actions .button:active,.map-address .button:active{translate:0 1px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .header .top-action:hover,.hero .actions .button:hover,.subhero .actions .button:hover,.map-address .button:hover{translate:0 -2px;box-shadow:0 5px 14px #71372230}
+}
