@@ -278,3 +278,13 @@ body{background:var(--paper)}
  #boissons .dish-copy .catalogue-photo img{max-height:77px}
  #boissons .catalogue-photo::after{width:17px;height:17px}
 }
+
+/* Les boissons occupent toute la largeur, sans colonne vide sur ordinateur. */
+#boissons{grid-column:1/-1}
+@media(min-width:820px){
+ #boissons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.1rem,3vw,2.6rem);align-items:start}
+ #boissons>h2,#boissons>.drinks-health{grid-column:1/-1}
+ #boissons>.menu-entry{align-self:stretch}
+}
+#boissons .catalogue-photo img[src$="jus-gingembre.webp"]{clip-path:polygon(41% 6%,59% 4%,62% 9%,62% 24%,61% 30%,65% 37%,65% 89%,61% 96%,41% 96%,38% 91%,36% 39%,40% 29%,39% 13%)}
+#boissons .catalogue-photo img[src$="jus-bissap.webp"]{clip-path:polygon(41% 6%,58% 4%,62% 8%,63% 20%,61% 28%,64% 36%,65% 42%,62% 90%,60% 96%,41% 96%,38% 90%,35% 42%,38% 33%,39% 27%,38% 13%)}
