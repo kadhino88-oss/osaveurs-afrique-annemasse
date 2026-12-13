@@ -145,8 +145,8 @@ body{background:var(--paper)}
 
 .place-card{min-height:20rem;display:grid;align-content:center;gap:1rem;padding:clamp(1.5rem,5vw,4rem);background:#efdbc5;border:1px solid #d5bda6;border-radius:1.35rem;color:#813c2a}.place-card svg{width:100%;max-width:17rem}.place-card strong,.place-card span{display:block}.place-card strong{font-family:var(--serif);font-size:clamp(1.35rem,3vw,2.6rem);line-height:1.15}.media-source{padding:.55rem .9rem;background:var(--paper);color:var(--ink);font-size:.75rem}.media-source a{text-decoration:underline}.dish-photo-caption.is-illustration{color:#68483a;font-size:.72rem}
 [hidden]{display:none!important}
-.celebration-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;color:#ffca8b;text-underline-offset:.22em;font-weight:700}
-.celebration-link span:first-child{display:inline-block;color:#f5ac58}
+.celebration-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;color:#77301f;background:#f5dfc6;border:1px solid #e5c29e;border-radius:999px;padding:.35rem .78rem;text-decoration:none;font-weight:700}
+.celebration-link span:first-child{display:inline-block;color:#a64b24}
 .hero-slides{position:relative;height:100%;min-height:280px;isolation:isolate;overflow:hidden}
 .hero-photo .hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 53%;opacity:0;transition:opacity .8s ease}
 .hero-photo .hero-slide.is-current{position:relative;opacity:1}
