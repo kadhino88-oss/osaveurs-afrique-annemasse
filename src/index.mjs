@@ -93,7 +93,7 @@ async function auth(req,env,url){
  }
  return json({error:'Page introuvable.'},404);
 }
-const safeAssets=new Set(['/style.css','/planning.css','/planning.js','/login.js','/app.webmanifest','/service-worker.js','/tablette-192.png','/tablette-512.png','/assets/fraunces.ttf','/assets/manrope.ttf','/assets/manrope-bold.ttf','/hors-ligne.html']);
+const safeAssets=new Set(['/style.css','/planning.css','/planning.js','/login.js','/ambiance.js','/app.webmanifest','/service-worker.js','/tablette-192.png','/tablette-512.png','/assets/fraunces.ttf','/assets/manrope.ttf','/assets/manrope-bold.ttf','/hors-ligne.html']);
 const routes=new Set(['/','/restaurant/','/carte/','/reserver/','/traiteur/','/contact/','/informations/']);
 const publicOrigin=(env,origin)=>{
  if(env.VITRINE_PUBLIC!=='enabled'||typeof env.SITE_ORIGIN!=='string')return null;

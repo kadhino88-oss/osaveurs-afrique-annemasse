@@ -12,7 +12,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"O’Saveurs d’Afrique","servesCuisine":"Cuisine africaine","telephone":"+33 4 50 80 78 13","address":{"@type":"PostalAddress","streetAddress":"14 B rue du Commerce","addressLocality":"Annemasse","postalCode":"74100","addressCountry":"FR"},"hasMenu":"__SITE_ORIGIN__/carte/","acceptsReservations":true,"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"01:00"},"hasMap":"https://www.google.com/maps/search/?api=1&query=O%27Saveurs+d%27Afrique%2C+14+B+rue+du+Commerce%2C+74100+Annemasse"}
 </script>
-</head>
+<script src="/ambiance.js" defer></script></head>
 <body>
 <a href="#contenu" class="skip">Aller au contenu</a>
 
@@ -31,11 +31,21 @@
 <h1 id="titre">À table,<br> <em>l’Afrique.</em></h1>
 <p class="intro-text">Un tchèpe rouge au poisson, un yassa bien relevé, des grillades à partager. Venez à table ou choisissez vos plats avant de nous appeler.</p>
 <div class="actions"><a class="button warm" href="reserver/">Réserver une table</a><a class="button ghost" href="carte/">Commander</a></div>
+<a class="celebration-link" href="traiteur/"><span aria-hidden="true">✦</span> Vos fêtes et grandes tablées <span aria-hidden="true">→</span></a>
 <p class="hero-location">Galerie Pasteur · Annemasse</p>
 </div>
-<figure class="hero-photo">
-<img src="assets/table.webp" alt="Plats et accompagnements photographiés par le restaurant O’Saveurs d’Afrique" width="961" height="640" fetchpriority="high">
-<figcaption><span>À la table d’O’Saveurs d’Afrique</span><span>Annemasse · 74</span></figcaption>
+<figure class="hero-photo" data-carousel aria-label="Plats du restaurant en images">
+<div class="hero-slides">
+<img class="hero-slide is-current" src="assets/table.webp" alt="Assiette, alloco et sauces photographiés par le restaurant" width="961" height="640" fetchpriority="high" data-caption="À la table d’O’Saveurs d’Afrique">
+<img class="hero-slide" src="assets/ambiance-riz-poisson.webp" alt="Poisson et accompagnement, photo du restaurant" width="600" height="800" loading="lazy" decoding="async" data-caption="Poisson et accompagnement" aria-hidden="true">
+<img class="hero-slide" src="assets/ambiance-garnitures.webp" alt="Assiette de riz et garnitures préparée par le restaurant" width="600" height="800" loading="lazy" decoding="async" data-caption="Un plat généreux, à Annemasse" aria-hidden="true">
+</div>
+<figcaption><span data-slide-caption>À la table d’O’Saveurs d’Afrique</span><span>Annemasse · 74</span></figcaption>
+<div class="carousel-controls" hidden aria-label="Défilement des photos">
+ <button type="button" data-slide-prev aria-label="Photo précédente">←</button>
+ <button type="button" data-slide-next aria-label="Photo suivante">→</button>
+ <button type="button" data-slide-toggle>Pause</button>
+</div>
 </figure>
 </div>
 </section>
@@ -77,7 +87,7 @@
 </section>
 <section class="wrap sub-section home-proof" aria-labelledby="choisir"><div class="section-title"><div><p class="eyebrow"><span></span> POURQUOI CHOISIR CETTE TABLE</p><h2 id="choisir">Trois bonnes raisons<br>de passer à table.</h2></div><p>Des plats que l’on vient retrouver, des assiettes à composer et une adresse pour se réunir.</p></div><div class="card-grid craft"><article><h3>Les classiques africains</h3><p>Tchèpe rouge au poisson ou à la viande, yassa et mafé, à découvrir sur la carte.</p></article><article><h3>Le choix des grillades</h3><p>Poulet braisé, tilapia et capitaine, à accompagner d’attiéké, d’alloco ou de foutou selon vos envies.</p></article><article><h3>Le goût des grandes tablées</h3><p>Un repas entre amis, un anniversaire ou un buffet. La salle et le service traiteur s’adaptent à votre occasion, sur demande.</p></article></div><a class="button plain" href="restaurant/">Découvrir le restaurant</a></section><section id="evenements" class="events">
 <div class="wrap event-grid">
-<figure><img src="assets/salle.webp" loading="lazy" decoding="async" width="800" height="1050" alt="Tables dressées pour un événement chez O’Saveurs d’Afrique"></figure>
+<figure><img src="assets/reception-accueil.webp" loading="lazy" decoding="async" width="862" height="1150" alt="Grande tablée dressée pour une réception chez O’Saveurs d’Afrique"></figure>
 <div class="event-copy"><p class="eyebrow"><span></span> GROUPES & TRAITEUR</p><h2>Les grandes tablées<br>ont leur adresse.</h2><p>Un anniversaire, un repas de groupe ou un événement privé ? Parlons de votre date, du nombre de convives et du format souhaité : à table, en buffet ou en service traiteur.</p><a href="traiteur/" class="button warm">Organiser un événement</a></div>
 </div>
 </section>

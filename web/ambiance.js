@@ -1,0 +1,38 @@
+'use strict';
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  for (const carousel of document.querySelectorAll('[data-carousel]')) {
+    const slides = [...carousel.querySelectorAll('.hero-slide')];
+    const caption = carousel.querySelector('[data-slide-caption]');
+    const buttons = carousel.querySelector('.carousel-controls');
+    const toggle = carousel.querySelector('[data-slide-toggle]');
+    let i = 0, timer, paused = reduced.matches, hovering = false, focused = false, visible = true;
+    const display = next => {
+      i = (next + slides.length) % slides.length;
+      slides.forEach((slide,j) => { slide.classList.toggle('is-current',j===i); slide.setAttribute('aria-hidden',String(j!==i)); });
+      caption.textContent = slides[i].dataset.caption;
+    };
+    const schedule = () => {
+      clearInterval(timer);
+      if (!paused && !hovering && !focused && visible && !document.hidden) timer = setInterval(() => display(i+1),6500);
+    };
+    const sync = () => { toggle.textContent = paused ? 'Reprendre' : 'Pause'; schedule(); };
+    carousel.querySelector('[data-slide-prev]').onclick = () => { display(i-1); paused=true; sync(); };
+    carousel.querySelector('[data-slide-next]').onclick = () => { display(i+1); paused=true; sync(); };
+    toggle.onclick = () => { paused=!paused; sync(); };
+    carousel.addEventListener('pointerenter', e => { if(e.pointerType==='mouse') {hovering=true;schedule();} });
+    carousel.addEventListener('pointerleave', () => { hovering=false;schedule(); });
+    carousel.addEventListener('focusin', () => { focused=true;schedule(); });
+    carousel.addEventListener('focusout', e => { if(!carousel.contains(e.relatedTarget)){focused=false;schedule();} });
+    document.addEventListener('visibilitychange',schedule);
+    reduced.addEventListener('change',() => { paused=reduced.matches; sync(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting;schedule(); }).observe(carousel);
+    buttons.hidden=false; sync();
+  }
+  if (!reduced.matches && 'IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('has-entered');reveal.unobserve(entry.target); }
+    }),{threshold:0.16});
+    document.querySelectorAll('.section-title,.gallery-grid,.photo-cards,.place-card').forEach(el=>reveal.observe(el));
+  }
+})();
