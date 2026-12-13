@@ -427,3 +427,27 @@ body{background:var(--paper)}
 .restaurant-map-static .location-plan{display:block;width:100%;height:auto;aspect-ratio:900/560;object-fit:contain;background:#f1ebe1}
 .location-map-credit{margin:0!important;padding:.24em .75em;text-align:right;font-size:.74rem;color:#674d3d;background:#f8efe1}
 .location-map-credit a{text-underline-offset:2px}
+
+/* Studio boissons : une surface blanche continue, sans vignette ni cadre. */
+#boissons{
+ background:#fff;border:0;border-radius:0;
+ padding:clamp(14px,3vw,36px);row-gap:clamp(20px,3vw,36px);column-gap:clamp(12px,2vw,30px);
+}
+#boissons>.dish.menu-entry{
+ padding:0 0 12px;gap:5px;background:transparent;border:0;border-bottom:1px solid #ece5df;border-radius:0;
+ min-width:0;box-shadow:none;transform:none;
+}
+#boissons>.dish.menu-entry:target{outline:2px solid #b75a37;outline-offset:4px}
+#boissons .dish-copy{gap:9px}
+#boissons .dish-copy>.catalogue-photo{
+ padding:0;background:#fff;border:0;border-radius:0;box-shadow:none;
+ height:clamp(105px,27vw,174px);overflow:hidden;
+}
+#boissons .catalogue-photo::after{content:none}
+#boissons .dish-copy .catalogue-photo>img{
+ width:100%;height:100%;object-fit:contain;object-position:center 55%;
+ border:0;background:none;border-radius:0;transform:none;
+}
+#boissons .dish-copy>span:last-child,#boissons>.dish>strong{padding-inline:0}
+#boissons .dish-copy small{font-size:.75rem;line-height:1.35}
+@media(max-width:380px){#boissons{padding-inline:10px;column-gap:10px}}
