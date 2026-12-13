@@ -386,3 +386,25 @@ body{background:var(--paper)}
  #accueil.hero-video .intro>h1{font-size:clamp(2.7rem,10vw,4.7rem)}
  #accueil.hero-video .intro>.intro-text{max-width:39ch}
 }
+
+/* Titre en haut, actions au centre, informations en bas du film. */
+#accueil.hero-video .intro{display:grid;grid-template-rows:minmax(min-content,1fr) auto minmax(min-content,1fr);grid-template-columns:minmax(0,1fr);grid-template-areas:none;justify-items:center;align-items:stretch;min-height:clamp(515px,64vh,640px);gap:clamp(1rem,2.25vh,1.6rem);padding-block:clamp(1.5rem,3vw,2.8rem)}
+#accueil.hero-video .hero-lead{width:100%;align-self:start;text-align:center;display:grid;justify-items:center;gap:.8rem}
+#accueil.hero-video .hero-lead .eyebrow,#accueil.hero-video .hero-lead h1,#accueil.hero-video .hero-lead .intro-text{margin:0}
+#accueil.hero-video .hero-lead h1{font-size:clamp(3rem,7.65vw,7.6rem);line-height:1.02}
+#accueil.hero-video .hero-lead .intro-text{max-width:72ch;font-size:clamp(1rem,1.5vw,1.18rem);text-shadow:0 1px 5px #160b08}
+#accueil.hero-video .intro>.actions{grid-area:auto;align-self:center;margin:0;display:flex;justify-content:center;flex-wrap:nowrap;gap:.75rem}
+#accueil.hero-video .intro>.actions .button{min-width:clamp(120px,16vw,200px);text-align:center;justify-content:center}
+#accueil.hero-video .hero-end{align-self:end;display:grid;justify-items:center;gap:.65rem;text-align:center}
+#accueil.hero-video .hero-end .celebration-link,#accueil.hero-video .hero-end .hero-location{margin:0}
+#accueil.hero-video .hero-end .hero-location{font-size:.93rem;text-shadow:0 1px 5px #160b08}
+.footer-motion{margin:.8rem auto 0;font-size:.84rem}
+.footer-motion summary,.footer-motion button{cursor:pointer;color:#f4e2d0}
+.footer-motion button{margin-top:.4rem;padding:.45rem .65rem;border:1px solid #ffd6ac;border-radius:8px;background:transparent;font:inherit}
+@media(max-width:600px){
+ #accueil.hero-video .intro{min-height:clamp(480px,67svh,560px);gap:1rem;padding-block:1rem}
+ #accueil.hero-video .hero-lead h1{font-size:clamp(2.65rem,10vw,4.7rem)}
+ #accueil.hero-video .hero-lead .intro-text{max-width:40ch}
+ #accueil.hero-video .intro>.actions{gap:.5rem}
+ #accueil.hero-video .intro>.actions .button{min-width:0;padding-inline:.7rem;font-size:clamp(.78rem,3.3vw,.9rem);white-space:nowrap}
+}

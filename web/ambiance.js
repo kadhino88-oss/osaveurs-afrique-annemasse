@@ -61,7 +61,7 @@
  }
 })();
 (() => {
- const hero=document.querySelector('[data-film-hero]'), media=hero?.querySelector('[data-hero-film]'), toggle=hero?.querySelector('[data-film-control]');
+ const hero=document.querySelector('[data-film-hero]'), media=hero?.querySelector('[data-hero-film]'), toggle=document.querySelector('[data-film-control]');
  if(!media||!toggle)return;
  const lowMotion=matchMedia('(prefers-reduced-motion: reduce)');
  let stopped=lowMotion.matches||navigator.connection?.saveData===true;
