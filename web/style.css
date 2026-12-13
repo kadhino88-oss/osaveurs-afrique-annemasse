@@ -172,3 +172,29 @@ body{background:var(--paper)}
 .menu-photo-credits summary{cursor:pointer;text-underline-offset:3px;text-decoration:underline}
 .menu-photo-credits a{text-underline-offset:3px}
 @media(max-width:560px){#boissons .dish-copy .menu-bottle{width:66px;height:80px;flex-basis:66px}}
+
+/* Cartes interactives : même présentation sur Accès et Réserver. */
+.restaurant-map{min-width:0;overflow:hidden;background:#fffaf1;border:1px solid #dfbd9e;border-radius:18px;box-shadow:0 14px 32px #4e291714}
+.restaurant-map iframe{display:block;width:100%;height:clamp(240px,38vw,355px);border:0;background:#f1e7d7}
+.restaurant-map .map-address{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 18px}
+.restaurant-map address{font-style:normal;font-size:.92rem;margin:0;line-height:1.45}
+.restaurant-map .button{white-space:normal}
+.map-section h2{margin-bottom:1rem}
+/* Éclats dorés et lumière chaude, en arrière-plan des photos et des liens. */
+.hero:has(.festive-lights){position:relative;isolation:isolate;overflow:hidden}
+.festive-lights{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 86% 10%,#ffc16945,transparent 56%),radial-gradient(ellipse at 16% 96%,#ed8b5b2e,transparent 60%)}
+.festive-lights i{position:absolute;top:var(--y);left:var(--x);width:var(--s);height:var(--s);color:#a66126;opacity:.35;background:currentColor;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 36%)}
+.festive-lights i:nth-child(1){--x:4%;--y:18%;--s:21px;--delay:0s}
+.festive-lights i:nth-child(2){--x:45%;--y:9%;--s:14px;--delay:.8s}
+.festive-lights i:nth-child(3){--x:53%;--y:91%;--s:18px;--delay:.3s}
+.festive-lights i:nth-child(4){--x:94%;--y:16%;--s:23px;--delay:1s}
+.festive-lights i:nth-child(5){--x:97%;--y:62%;--s:16px;--delay:.6s}
+.festive-lights i:nth-child(6){--x:7%;--y:88%;--s:13px;--delay:.2s}
+.festive-lights i:nth-child(7){--x:85%;--y:89%;--s:15px;--delay:.4s}
+@keyframes festive-spark{0%,100%{opacity:.3;transform:translateY(0) rotate(0)}48%{opacity:.86;transform:translateY(-8px) rotate(40deg) scale(1.18)}}
+@keyframes festive-light{0%,100%{opacity:.7}50%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .festive-lights{animation:festive-light 3.5s ease-in-out}
+ .festive-lights i{animation:festive-spark 3.5s var(--delay) ease-in-out}
+}
+@media(max-width:620px){.restaurant-map .map-address{padding:13px}.restaurant-map iframe{height:255px}.hero .festive-lights i:nth-child(2){--x:88%;--y:67%}}

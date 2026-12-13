@@ -33,6 +33,6 @@
     const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('has-entered');reveal.unobserve(entry.target); }
     }),{threshold:0.16});
-    document.querySelectorAll('.section-title,.gallery-grid,.photo-cards,.place-card').forEach(el=>reveal.observe(el));
+    document.querySelectorAll('.section-title,.gallery-grid,.photo-cards,.restaurant-map,.event-copy').forEach(el=>reveal.observe(el));
   }
 })();
