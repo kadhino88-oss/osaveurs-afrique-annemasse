@@ -141,3 +141,19 @@ test('seven vitrine pages and /admin use one origin; private preview stays gated
  const bad=await request('/',{...published,SITE_ORIGIN:'https://other.invalid'});
  assert.equal(bad.status,303);
 });
+
+test('Le code DG peut être une phrase de passe ponctuée sans changer le code tablette',async t=>{
+ const env=environment();
+ const pass='Fiction ! Exemple sûr, pour tests.';
+ env.DG_SETUP_CODE=' '+pass+'\n';
+ const {call}=await http(t,env);
+ assert.equal((await login(call,'dg','trop-court')).r.status,401);
+ assert.equal((await login(call,'dg',pass+'?')).r.status,401);
+ const dg=await login(call,'dg',pass);
+ assert.equal(dg.r.status,200);
+ const reply=await call('/auth/tablette-code',{data:{},session:dg.session});
+ assert.equal(reply.status,200);
+ const code=(await reply.json()).code;
+ assert.equal((await login(call,'tablette',pass)).r.status,401);
+ assert.equal((await login(call,'tablette',code)).r.status,200);
+});

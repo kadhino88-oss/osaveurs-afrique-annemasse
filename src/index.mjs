@@ -6,7 +6,11 @@ const H={
 const json=(body,status=200,extra={})=>new Response(JSON.stringify(body),{status,headers:{...H,'content-type':'application/json; charset=utf-8',...extra}});
 const SESSION='__Host-os_session';
 const LIFE={dg:8*60*60,tablette:16*60*60};
-const keyPattern=/^[a-zA-Z0-9_-]{32,96}$/;
+const tabletKeyPattern=/^[a-zA-Z0-9_-]{32,96}$/;
+const directionCode=value=>{
+ const code=typeof value==='string'?value.trim():'';
+ return code.length>=20&&code.length<=128&&!/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(code)?code:null;
+};
 const tokenPattern=/^[a-zA-Z0-9_-]{43}$/;
 const enc=new TextEncoder();
 const hash=async(value)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(value))),v=>v.toString(16).padStart(2,'0')).join('');
@@ -44,16 +48,18 @@ async function body(req,url){
 async function auth(req,env,url){
  const p=url.pathname;const d=await body(req,url);if(!d)return json({error:'Requête refusée.'},403);
  if(p==='/auth/connexion'){
-  if(!keyPattern.test(env.DG_SETUP_CODE||''))return json({error:'La direction doit initialiser le service.'},503);
-  if(!['dg','tablette'].includes(d.role)||typeof d.code!=='string'||!keyPattern.test(d.code))return json({error:'Code non reconnu.'},401);
+  const configured=directionCode(env.DG_SETUP_CODE);
+  if(!configured)return json({error:'La direction doit initialiser le service.'},503);
+  const incoming=d.role==='dg'?directionCode(d.code):d.role==='tablette'&&typeof d.code==='string'&&tabletKeyPattern.test(d.code)?d.code:null;
+  if(!incoming)return json({error:'Code non reconnu.'},401);
   const b=Math.floor(now()/900);
   const ip=req.headers.get('cf-connecting-ip')||'local';
-  const scope=await hash('attempt:'+env.DG_SETUP_CODE+':'+ip);
+  const scope=await hash('attempt:'+configured+':'+ip);
   const attempt=await first(env.DB,`INSERT INTO auth_attempts(scope,bucket,attempts) VALUES(?,?,1)
    ON CONFLICT(scope,bucket) DO UPDATE SET attempts=attempts+1 WHERE attempts<12 RETURNING attempts`,scope,b);
   if(!attempt)return json({error:'Trop d’essais. Réessaie dans quelques minutes.'},429,{'retry-after':'900'});
-  const selected=d.role==='dg'?await hash('dg:'+env.DG_SETUP_CODE):((await first(env.DB,'SELECT digest FROM tablet_access WHERE id=1'))?.digest||'0'.repeat(64));
-  const submitted=await hash(d.role+':'+d.code);
+  const selected=d.role==='dg'?await hash('dg:'+configured):((await first(env.DB,'SELECT digest FROM tablet_access WHERE id=1'))?.digest||'0'.repeat(64));
+  const submitted=await hash(d.role+':'+incoming);
   if(!same(selected,submitted))return json({error:'Code non reconnu.'},401);
   const t=random(), digest=await hash('session:'+t);
   const age=LIFE[d.role];
