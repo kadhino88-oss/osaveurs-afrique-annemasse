@@ -334,7 +334,7 @@ body{background:var(--paper)}
 @media(max-width:350px){.footer>.footer-bottom{align-items:flex-start;flex-direction:column}}
 
 /* Le film original en fond, sans gêner la lecture ni les actions. */
-#accueil.hero-video{position:relative;isolation:isolate;overflow:hidden;background:#291811 url('/assets/table.webp') center/cover no-repeat;color:#fff7ed}
+#accueil.hero-video{position:relative;isolation:isolate;overflow:hidden;background:#291811 url('/assets/film-accueil-affiche.webp') center 45%/cover no-repeat;color:#fff7ed}
 #accueil.hero-video .hero-grid{position:relative;z-index:2;display:block;min-height:clamp(520px,66vh,680px)}
 #accueil.hero-video .intro{max-width:min(620px,56%);padding-block:clamp(2.1rem,6vw,5rem)}
 #accueil.hero-video .hero-film-back{position:absolute;inset:0;z-index:0;pointer-events:none}
