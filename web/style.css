@@ -420,3 +420,6 @@ body{background:var(--paper)}
  #accueil.hero-video .intro{min-height:clamp(390px,57svh,490px);gap:.95rem}
  #accueil.hero-video .hero-lead h1{font-size:clamp(2.6rem,9.7vw,4.3rem)}
 }
+
+#accueil.hero-video .intro>.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;justify-self:center;width:min(100%,32rem);gap:clamp(.55rem,1.15vw,1.05rem)}
+#accueil.hero-video .intro>.actions .button{box-sizing:border-box;width:100%;min-width:0;min-height:50px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;white-space:normal}
