@@ -293,11 +293,11 @@ body{background:var(--paper)}
 #boissons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.5vw,18px)}
 #boissons>h2,#boissons>.drinks-health{grid-column:1/-1}
 #boissons>.dish.menu-entry{
- display:grid;grid-template-rows:1fr auto;align-items:stretch;gap:7px;
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;align-items:stretch;gap:7px;
  min-width:0;padding:8px;border:1px solid #e6d3be;border-radius:12px;background:#fffaf2
 }
 #boissons>.dish.menu-entry:target{border-color:#b75a37}
-#boissons .dish-copy{display:grid;grid-template-rows:auto 1fr;align-items:start;gap:8px;min-width:0}
+#boissons .dish-copy{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:8px;min-width:0}
 #boissons .dish-copy>span:last-child{padding-inline:3px;overflow-wrap:anywhere}
 #boissons .dish-copy>.catalogue-photo{
  width:100%;height:clamp(134px,18vw,190px);padding:10px clamp(15px,2vw,28px);
