@@ -190,7 +190,7 @@ export default {async fetch(req,env){
    headers.set('content-length',String(end-start+1));
    return new Response(bytes.slice(start,end+1),{status:206,headers});
   }
-  if(p==='/menu.js'||p==='/traiteur.js'||(/^\/assets\/(?:carte\/)?[a-z0-9-]+\.webp$/.test(p))){
+  if(p==='/menu.js'||p==='/traiteur.js'||p==='/assets/portrait-massogbe-toure.jpeg'||(/^\/assets\/(?:carte\/)?[a-z0-9-]+\.webp$/.test(p))){
    if(!publicSite&&!(env.DB&&await session(req,env)))return json({error:'Connexion requise.'},401);
    return await asset(req,env,p.startsWith('/assets/')?p:'/vitrine'+p, false);
   }
