@@ -60,3 +60,16 @@
   off.addEventListener('click',()=>{host.replaceChildren();off.hidden=true;trigger.hidden=false;trigger.focus();});
  }
 })();
+(() => {
+ const hero=document.querySelector('[data-film-hero]'), media=hero?.querySelector('[data-hero-film]'), toggle=hero?.querySelector('[data-film-control]');
+ if(!media||!toggle)return;
+ const lowMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ let stopped=lowMotion.matches||navigator.connection?.saveData===true;
+ const update=()=>{toggle.hidden=false;toggle.textContent=media.paused?'Lire la vidéo du restaurant':'Mettre la vidéo en pause';};
+ const play=()=>{if(!media.getAttribute('src'))media.src=media.dataset.src;media.muted=true;media.play().catch(update);};
+ media.addEventListener('play',update);media.addEventListener('pause',update);media.addEventListener('error',update);
+ toggle.addEventListener('click',()=>{if(media.paused){stopped=false;play();}else{stopped=true;media.pause();}});
+ lowMotion.addEventListener('change',e=>{if(e.matches){stopped=true;media.pause();}update();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)media.pause();else if(!stopped)play();});
+ update();if(!stopped)play();
+})();

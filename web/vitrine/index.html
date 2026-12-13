@@ -12,7 +12,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"O’Saveurs d’Afrique","servesCuisine":"Cuisine africaine","telephone":"+33 4 50 80 78 13","address":{"@type":"PostalAddress","streetAddress":"14 B rue du Commerce","addressLocality":"Annemasse","postalCode":"74100","addressCountry":"FR"},"hasMenu":"__SITE_ORIGIN__/carte/","acceptsReservations":true,"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"01:00"},"hasMap":"https://www.google.com/maps/search/?api=1&query=O%27Saveurs+d%27Afrique%2C+14+B+rue+du+Commerce%2C+74100+Annemasse"}
 </script>
-<script src="/ambiance.js?v=saveurs2026" defer></script></head>
+<script src="/ambiance.js?v=film-accueil-2026" defer></script></head>
 <body>
 <a href="#contenu" class="skip">Aller au contenu</a>
 
@@ -24,7 +24,8 @@
 </div>
 </header>
 <main id="contenu">
-<section class="hero" id="accueil" aria-labelledby="titre">
+<section class="hero hero-video" id="accueil" aria-labelledby="titre" data-film-hero>
+<div class="hero-film-back" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/table.webp" data-hero-film data-src="/assets/film-accueil.mp4"></video></div>
 <div class="festive-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wrap hero-grid">
 <div class="intro">
@@ -34,21 +35,9 @@
 <div class="actions"><a class="button warm" href="reserver/">Réserver une table</a><a class="button ghost" href="carte/">Commander</a></div>
 <a class="celebration-link" href="traiteur/"><span aria-hidden="true">✦</span> Vos fêtes et grandes tablées <span aria-hidden="true">→</span></a>
 <p class="hero-location">Galerie Pasteur · Annemasse</p>
+<button type="button" class="hero-film-control" data-film-control hidden>Mettre la vidéo en pause</button>
 </div>
-<figure class="hero-photo" data-carousel aria-label="Plats du restaurant en images">
-<div class="hero-slides">
-<img class="hero-slide is-current" src="assets/table.webp" alt="Assiette, alloco et sauces photographiés par le restaurant" width="961" height="640" fetchpriority="high" data-caption="À la table d’O’Saveurs d’Afrique">
-<img class="hero-slide fb-table-share" src="assets/fb-table-a-partager.webp" alt="Une table du restaurant avec plats en sauce, accompagnements et boissons" width="759" height="1350" loading="lazy" decoding="async" data-caption="Plusieurs assiettes à partager" aria-hidden="true">
-<img class="hero-slide fb-table-grill" src="assets/fb-table-grillades.webp" alt="Poissons grillés garnis, accompagnements et jus sur une table du restaurant" width="960" height="957" loading="lazy" decoding="async" data-caption="Poissons grillés et accompagnements" aria-hidden="true">
-<img class="hero-slide fb-table-sauce" src="assets/fb-sauce-table.webp" alt="Un plat en sauce et son accompagnement sur une table aux couleurs vives" width="720" height="960" loading="lazy" decoding="async" data-caption="Un plat en sauce, servi à table" aria-hidden="true">
-</div>
-<figcaption><span data-slide-caption>À la table d’O’Saveurs d’Afrique</span><a href="https://www.facebook.com/people/Osaveurs-dAfrique-annemasse/100041947853911/?sk=photos">Photos du restaurant</a></figcaption>
-<div class="carousel-controls" hidden aria-label="Défilement des photos">
- <button type="button" data-slide-prev aria-label="Photo précédente">←</button>
- <button type="button" data-slide-next aria-label="Photo suivante">→</button>
- <button type="button" data-slide-toggle>Pause</button>
-</div>
-</figure>
+
 </div>
 </section>
 <section class="saveurs-ticker" aria-label="À découvrir chez O’Saveurs d’Afrique" data-saveurs-ticker>

@@ -332,3 +332,23 @@ body{background:var(--paper)}
 .footer-bottom p:last-child a{font-weight:800}
 @media(max-width:760px){.footer>.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem 1rem}.footer-location{grid-column:1/-1}.footer-grid li a{min-height:38px}}
 @media(max-width:350px){.footer>.footer-bottom{align-items:flex-start;flex-direction:column}}
+
+/* Le film original en fond, sans gêner la lecture ni les actions. */
+#accueil.hero-video{position:relative;isolation:isolate;overflow:hidden;background:#291811 url('/assets/table.webp') center/cover no-repeat;color:#fff7ed}
+#accueil.hero-video .hero-grid{position:relative;z-index:2;display:block;min-height:clamp(520px,66vh,680px)}
+#accueil.hero-video .intro{max-width:min(620px,56%);padding-block:clamp(2.1rem,6vw,5rem)}
+#accueil.hero-video .hero-film-back{position:absolute;inset:0;z-index:0;pointer-events:none}
+#accueil.hero-video .hero-film-back::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#21120eee 0%,#21120edb 36%,#21120e70 65%,#21120e22 100%)}
+#accueil.hero-video .hero-film-back video{display:block;position:absolute;inset:0 0 0 auto;width:69%;height:100%;object-fit:cover;object-position:center 49%;background:#302016}
+#accueil.hero-video h1,#accueil.hero-video .intro-text,#accueil.hero-video .hero-location{color:#fff7ed}
+#accueil.hero-video h1 em,#accueil.hero-video .eyebrow{color:#ffd1a3}
+#accueil.hero-video .button.ghost{color:#fff7ed;border-color:#fff7ed;background:#21120e70}
+#accueil.hero-video .button.ghost:hover{background:#44231a}
+#accueil.hero-video .hero-film-control{display:inline-flex;align-items:center;min-height:44px;margin-top:.75rem;border:1px solid #fff5e8ab;border-radius:999px;background:#21120ebf;color:#fff7ed;padding:.4rem .85rem;font:inherit;font-size:.84rem;cursor:pointer}
+#accueil.hero-video .hero-film-control:focus-visible{outline:2px solid #ffd1a3;outline-offset:4px}
+@media(max-width:760px){
+ #accueil.hero-video .hero-grid{min-height:540px}
+ #accueil.hero-video .intro{max-width:min(100%,36rem);padding-block:2.6rem 1.75rem}
+ #accueil.hero-video .hero-film-back video{width:100%;object-position:center 45%}
+ #accueil.hero-video .hero-film-back::after{background:linear-gradient(90deg,#21120ee0,#21120e62),linear-gradient(0deg,#21120ecc,transparent 70%)}
+}
