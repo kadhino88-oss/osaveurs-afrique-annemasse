@@ -462,3 +462,21 @@ body{background:var(--paper)}
 .menu-category:not(#boissons) .dish-copy .catalogue-photo img{
  width:100%;height:100%;object-fit:contain;border:0;border-radius:0;background:none;
 }
+
+/* Accueil : compositions culinaires lisibles en entier, légendes hors photo. */
+.home-plats .photo-signature,.food-live-photos figure,.food-photos figure{
+ border:0;box-shadow:none;background:#eadac7;
+}
+.home-plats .photo-signature::after,.food-live-photos .photo-signature::after,.food-photos .photo-signature::after{content:none}
+.home-plats .plate-card .photo-signature>img{object-fit:contain;background:#eadac7}
+.food-live-photos figure:first-child{grid-column:auto}
+.food-live-photos .photo-signature{background:#eadac7;border:0}
+.food-live-photos figure .photo-signature>img,
+.food-live-photos figure:first-child .photo-signature>img{
+ height:auto;aspect-ratio:1;object-fit:contain;object-position:center;filter:none;scale:1;
+}
+.food-live-photos figure:hover img{scale:1}
+.food-live-photos figcaption{
+ position:static;background:#fffaf2;color:#422c22;min-height:2.8em;padding:.55rem .65rem;
+}
+.food-photos figure>.photo-signature>img{object-fit:contain;object-position:center;background:#eadac7}
