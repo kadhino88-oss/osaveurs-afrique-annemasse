@@ -19,5 +19,10 @@
       "migrations_dir": "migrations"
     }
   ],
-  "keep_vars": true
+  "keep_vars": true,
+  "vars": {
+    "SITE_ORIGIN": "https://osaveurs-afrique-annemasse.kadhino88.workers.dev",
+    "VITRINE_PUBLIC": "enabled",
+    "PUBLIC_AVAILABILITY": "disabled"
+  }
 }
