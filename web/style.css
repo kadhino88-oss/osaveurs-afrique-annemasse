@@ -244,3 +244,37 @@ body{background:var(--paper)}
  .food-live-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
  .food-live-photos figure:first-child img{height:clamp(140px,41vw,208px)}
 }
+
+/* Signature photo : même passe-partout crème et même marque, sans couvrir les produits. */
+.photo-signature,.catalogue-photo{position:relative;display:block;isolation:isolate;background:#fbf4e6;border:1px solid #e0c4a3;border-radius:10px;overflow:hidden}
+.photo-signature>img{display:block;border-radius:inherit}
+.photo-signature::after,.catalogue-photo::after,.hero-slides::after,.food-live-reel::after{content:"";position:absolute;z-index:2;right:6px;top:6px;width:27px;height:27px;border:1px solid #dec9a7;border-radius:50%;background:#fffaf1 url('/assets/logo.webp') center/76% 76% no-repeat;pointer-events:none;box-shadow:0 2px 6px #321a201c}
+.hero-slides::after,.food-live-reel::after{right:9px;top:auto;bottom:9px;width:34px;height:34px}
+.food-live-reel{position:relative}.food-live-reel::after{top:8px;bottom:auto}
+.catalogue-photo{width:72px;height:64px;flex:0 0 72px;padding:3px}
+.dish-copy .catalogue-photo>img{width:100%;height:100%;border-radius:6px;object-fit:cover}
+.catalogue-photo::after{width:16px;height:16px;right:3px;top:3px;background-size:77% 77%}
+.plate-card>.photo-signature{border:0;border-bottom:1px solid #e0c4a3;border-radius:0;padding:4px}
+.food-live-photos .photo-signature{border:0;border-radius:0}
+.food-live-photos .photo-signature::after{width:24px;height:24px}
+#boissons .catalogue-photo{display:grid;place-items:center;width:100px;height:111px;flex:0 0 100px;padding:7px 16px 7px 8px;background:radial-gradient(ellipse at 47% 56%,#fffdf7 15%,#f5e7d0 97%);border-color:#dfc3a2;border-radius:11px}
+#boissons .catalogue-photo::after{width:21px;height:21px;right:4px;top:4px}
+#boissons .dish-copy .catalogue-photo img{height:90px;width:auto;max-width:none;flex:none;object-fit:fill;transform:none;border-radius:0;background:none}
+#boissons .catalogue-photo img:is([src$="coca-cola.webp"],[src$="fanta.webp"],[src$="red-bull.webp"],[src$="bouteille-whisky-verre.webp"]){mix-blend-mode:multiply}
+#boissons .catalogue-photo img[src$="bouteille-whisky-verre.webp"]{height:73px}
+#boissons .catalogue-photo img:is([src$="jus-gingembre.webp"],[src$="jus-bissap.webp"]){clip-path:polygon(41% 6%,59% 4%,64% 8%,65% 30%,69% 40%,66% 92%,61% 97%,40% 97%,36% 92%,34% 40%,39% 30%,38% 13%);height:85px;translate:-4px 0}
+#boissons .catalogue-photo img[src$="bouteille-sprite.webp"]{clip-path:polygon(27% 0,56% 0,56% 8%,78% 23%,85% 37%,86% 64%,80% 74%,88% 91%,81% 100%,15% 100%,6% 90%,15% 74%,7% 60%,7% 33%,17% 19%,26% 8%)}
+#boissons .catalogue-photo img[src$="bouteille-top-ananas.webp"]{clip-path:polygon(31% 0,65% 0,68% 8%,70% 11%,66% 30%,65% 55%,61% 69%,52% 92%,42% 96%,29% 94%,22% 100%,11% 94%,6% 83%,6% 70%,11% 42%,13% 30%,13% 18%,20% 8%);translate:6px 0}
+#boissons .catalogue-photo img[src$="bouteille-guinness.webp"]{clip-path:polygon(40% 5%,61% 5%,72% 10%,70% 23%,74% 31%,83% 45%,83% 84%,76% 92%,30% 92%,21% 88%,22% 48%,27% 34%,40% 24%,36% 11%)}
+#boissons .catalogue-photo img[src$="bouteille-heineken.webp"]{clip-path:polygon(25% 1%,57% 1%,59% 11%,62% 22%,64% 33%,68% 42%,75% 49%,77% 82%,73% 98%,18% 100%,13% 88%,11% 54%,17% 44%,22% 30%,25% 13%)}
+#boissons .catalogue-photo img[src$="bouteille-desperados.webp"]{clip-path:polygon(38% 2%,61% 2%,65% 9%,62% 14%,65% 29%,70% 34%,77% 41%,79% 65%,77% 92%,73% 97%,27% 97%,23% 91%,22% 48%,28% 38%,37% 33%,40% 15%,37% 10%)}
+#boissons .catalogue-photo img[src$="bouteille-chivas.webp"]{clip-path:polygon(35% 6%,65% 6%,67% 20%,68% 32%,84% 39%,90% 46%,91% 84%,87% 90%,8% 90%,8% 46%,16% 39%,32% 32%,34% 23%)}
+#boissons .catalogue-photo img[src$="bouteille-jack.webp"]{clip-path:polygon(31% 3%,68% 3%,69% 25%,64% 29%,66% 34%,94% 39%,97% 44%,96% 90%,92% 96%,9% 96%,5% 92%,5% 43%,12% 38%,34% 34%,36% 27%,31% 22%)}
+#boissons .catalogue-photo img[src$="bouteille-jack-demi.webp"]{clip-path:polygon(14% 1%,87% 1%,87% 17%,89% 26%,83% 89%,77% 98%,18% 98%,11% 94%,11% 20%,11% 7%);height:83px}
+#boissons .catalogue-photo img[src$="bouteille-absolut-70cl.webp"]{clip-path:polygon(25% 0,63% 0,67% 6%,67% 20%,75% 28%,94% 37%,97% 50%,95% 92%,90% 97%,10% 97%,4% 91%,3% 53%,6% 41%,11% 35%,26% 27%,25% 16%)}
+@media(max-width:560px){
+ .catalogue-photo{width:62px;flex-basis:62px;height:57px}
+ #boissons .catalogue-photo{width:79px;flex-basis:79px;height:96px;padding:6px 12px 6px 5px}
+ #boissons .dish-copy .catalogue-photo img{max-height:77px}
+ #boissons .catalogue-photo::after{width:17px;height:17px}
+}
