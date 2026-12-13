@@ -288,3 +288,26 @@ body{background:var(--paper)}
 }
 @media(prefers-reduced-motion:reduce){.saveurs-ticker-pause{display:none}}
 @media(max-width:600px){.saveurs-ticker-inner{min-height:52px;gap:6px}.saveurs-ticker-pause{width:39px;height:39px}}
+
+/* Cadrage dédié aux boissons : images entières, légendes hors du cadre. */
+#boissons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.5vw,18px)}
+#boissons>h2,#boissons>.drinks-health{grid-column:1/-1}
+#boissons>.dish.menu-entry{
+ display:grid;grid-template-rows:1fr auto;align-items:stretch;gap:7px;
+ min-width:0;padding:8px;border:1px solid #e6d3be;border-radius:12px;background:#fffaf2
+}
+#boissons>.dish.menu-entry:target{border-color:#b75a37}
+#boissons .dish-copy{display:grid;grid-template-rows:auto 1fr;align-items:start;gap:8px;min-width:0}
+#boissons .dish-copy>span:last-child{padding-inline:3px;overflow-wrap:anywhere}
+#boissons .dish-copy>.catalogue-photo{
+ width:100%;height:clamp(134px,18vw,190px);padding:10px clamp(15px,2vw,28px);
+ background:#f8eee1;border-color:#ead7bf;border-radius:8px
+}
+#boissons .catalogue-photo::after{width:14px;height:14px;top:4px;right:4px}
+#boissons .dish-copy .catalogue-photo>img{
+ width:100%;height:100%;object-fit:contain;object-position:center;
+ border-radius:0;transform:none
+}
+#boissons>.dish>strong{padding-inline:3px;color:#81341f}
+@media(min-width:680px){#boissons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:930px){#boissons{grid-template-columns:repeat(4,minmax(0,1fr))}}
