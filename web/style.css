@@ -223,3 +223,24 @@ body{background:var(--paper)}
 .restaurant-social a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .85rem;border:1px solid #b2886c;border-radius:999px;text-decoration:none}
 .restaurant-social a:hover,.restaurant-social a:focus-visible{background:#7b3b27;color:#fff9ef;border-color:#7b3b27}
 @media(max-width:620px){.footer>.restaurant-social{display:flex;gap:.5rem}.restaurant-social a{padding:.35rem .64rem;font-size:.9rem}}
+
+.food-live{padding-top:clamp(2.5rem,6vw,5rem)}
+.food-live-layout{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:clamp(.65rem,2vw,1.25rem);align-items:start}
+.food-live-reel{margin:0;background:#fffaf2;border:1px solid #dcc0a8;border-radius:18px;overflow:hidden}
+.food-live-reel video{display:block;width:100%;height:auto;background:#412b20;aspect-ratio:400/486}
+.food-live-reel figcaption{padding:.72rem .9rem;font-size:.88rem}
+.food-live-reel a,.food-live .photo-credit a{text-underline-offset:.16em}
+.food-live-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.45rem,1vw,.8rem)}
+.food-live-photos figure{margin:0;position:relative;isolation:isolate;overflow:hidden;border:1px solid #ddc5ac;border-radius:13px;background:#4d3321}
+.food-live-photos figure:first-child{grid-column:span 2}
+.food-live-photos img{display:block;width:100%;height:clamp(135px,16vw,220px);object-fit:cover;filter:brightness(1.08) saturate(1.04)}
+.food-live-photos .live-food-plate img{object-position:50% 69%}
+.food-live-photos .live-food-table img{object-position:50% 68%}
+.food-live-photos figcaption{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#251409ec 48%);color:#fff8ef;padding:1.15rem .65rem .55rem;font-weight:700;font-size:.86rem}
+@media(prefers-reduced-motion:no-preference){.food-live-photos img{transition:scale .4s ease}.food-live-photos figure:hover img{scale:1.06}}
+@media(max-width:750px){
+ .food-live-layout{grid-template-columns:1fr}
+ .food-live-reel{width:min(100%,340px);margin-inline:auto}
+ .food-live-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .food-live-photos figure:first-child img{height:clamp(140px,41vw,208px)}
+}

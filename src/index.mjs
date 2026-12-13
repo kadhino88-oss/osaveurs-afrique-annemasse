@@ -106,7 +106,7 @@ async function vitrine(req,env,p,origin){
  const site=origin||new URL(req.url).origin;
  html=html.replaceAll('__SITE_ORIGIN__',site);
  const social='<nav class="wrap restaurant-social" aria-label="Réseaux sociaux du restaurant"><strong>Suivez O’Saveurs d’Afrique</strong><ul><li><a href="https://www.instagram.com/osaveurdafrique74/">Instagram</a></li><li><a href="https://www.facebook.com/people/Osaveurs-dAfrique-annemasse/100041947853911/">Facebook</a></li><li><a href="https://www.tiktok.com/@touremasso.reine">TikTok</a></li></ul></nav>';
- html=html.replace(/href="((?:\.\.\/)?style\.css)(?:\?v=[^"]*)?"/,'href="$1?v=photos-reseaux2026"');
+ html=html.replace(/href="((?:\.\.\/)?style\.css)(?:\?v=[^"]*)?"/,'href="$1?v=galerie-2026"');
  html=html.replace('</footer>',social+'<p class="wrap"><a href="/admin/">Espace équipe</a></p></footer>');
  const availability=Boolean(env.DB)&&env.PUBLIC_AVAILABILITY==='enabled'&&Boolean(origin);
  html=html.replace('<!--AVAILABILITY_LINK-->',availability?'<section class="wrap sub-section condensed"><h2>Consulter les disponibilités</h2><p>Les places indicatives sont mises à jour par l’équipe. Réservez toujours par téléphone.</p><a class="button clay" href="/disponibilites/">Voir les disponibilités</a></section>':'');
@@ -155,6 +155,25 @@ export default {async fetch(req,env){
   }
   if(!p.endsWith('/')&&routes.has(p+'/'))return redirect(p+'/');
   if(routes.has(p))return publicSite||(env.DB&&await session(req,env))?await vitrine(req,env,p,publicSite):redirect('/admin/connexion/');
+  if(p==='/assets/fb-assiettes-en-video.mp4'){
+   if(!publicSite&&!(env.DB&&await session(req,env)))return json({error:'Connexion requise.'},401);
+   const file=await asset(req,env,p,false);
+   const range=req.headers.get('range');
+   if(req.method!=='GET'||!file.ok||!range)return file;
+   const bytes=await file.arrayBuffer(), size=bytes.byteLength;
+   const headers=new Headers(file.headers);
+   headers.set('accept-ranges','bytes');
+   const m=/^bytes=(\d+)-(\d*)$/.exec(range);
+   const start=m?Number(m[1]):NaN;
+   const end=m&&m[2]?Math.min(size-1,Number(m[2])):size-1;
+   if(!Number.isSafeInteger(start)||start<0||start>end||start>=size){
+    headers.set('content-range','bytes */'+size);headers.set('content-length','0');
+    return new Response(null,{status:416,headers});
+   }
+   headers.set('content-range','bytes '+start+'-'+end+'/'+size);
+   headers.set('content-length',String(end-start+1));
+   return new Response(bytes.slice(start,end+1),{status:206,headers});
+  }
   if(p==='/menu.js'||p==='/traiteur.js'||(/^\/assets\/(?:carte\/)?[a-z0-9-]+\.webp$/.test(p))){
    if(!publicSite&&!(env.DB&&await session(req,env)))return json({error:'Connexion requise.'},401);
    return await asset(req,env,p.startsWith('/assets/')?p:'/vitrine'+p, false);
