@@ -193,3 +193,20 @@ test('carte : même accès restaurant, modifications persistées et carte publiq
  assert.equal(fresh.ok,true);
  assert.match(await (await call('/carte/',{session})).text(),/Menu test local/);
 });
+test('plan sans traceur sur accès et réservation, avec zoom et itinéraire',async t=>{
+ const {call}=await http(t);
+ const {session}=await login(call,'dg',dgCode);
+ for(const path of ['/contact/','/reserver/']){
+  const res=await call(path,{session});
+  assert.equal(res.status,200);
+  const html=await res.text();
+  assert.match(html,/data-map-viewport/);
+  assert.match(html,/data-map-action="plus"/);
+  assert.match(html,/src="\/access-map.js"/);
+  assert.doesNotMatch(html,/<iframe[^>]+google/);
+  assert.match(html,/href="https:\/\/www\.google\.com\/maps\//);
+ }
+ const script=await call('/access-map.js',{session});
+ assert.equal(script.status,200);
+ assert.match(await script.text(),/setPointerCapture/);
+});
