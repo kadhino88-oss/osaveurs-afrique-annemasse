@@ -6,6 +6,7 @@ const decode=s=>s.replace(/&(amp|quot|apos|lt|gt|nbsp|#39|#160);/g,(_,x)=>({amp:
 const plain=s=>decode(s.replace(/<[^>]*>/g,'').trim());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const photoRe=/^\/assets\/carte\/[a-z0-9-]+\.webp$/;
+const retiredPhoto=photo=>typeof photo==='string'&&photo.startsWith('/assets/carte/illustration-')&&!['/assets/carte/illustration-degue.webp','/assets/carte/illustration-tarte-citron.webp'].includes(photo);
 const safeText=(v,max)=>typeof v==='string'&&v.trim().length<=max&&!/[\p{Cc}\p{Cf}\p{Cs}]/u.test(v)?v.trim():null;
 export function parseMenu(html){
  const categories=[],items=[],photos=new Map();
@@ -14,7 +15,7 @@ export function parseMenu(html){
   let n=0;
   for(const [original,attrs,body] of g.matchAll(row)){
    const id=attrs.match(/\bid="([^"]+)"/)?.[1]||category+'-'+(++n);
-   const name=plain(body.match(/<\/span><span>(.*?)(?:<small\b|<\/span>)/s)?.[1]||'');
+   const name=plain(body.match(/(?:<\/span>|<span class="dish-copy">)<span>(.*?)(?:<small\b|<\/span>)/s)?.[1]||'');
    const price=plain(body.match(/<strong>(.*?)<\/strong>/s)?.[1]||'').replace(/\s*€$/,'');
    const photo=body.match(/<img\s[^>]*src="\.\.([^"]+)"/)?.[1]||'';
    const description=plain(Array.from(body.matchAll(/<small[^>]*>([\s\S]*?)<\/small>/g),m=>plain(m[1])).join(' · '));
@@ -36,7 +37,11 @@ function blend(menu,changes){
 }
 async function read(DB){
  const r=await DB.prepare('SELECT id,data,version FROM site_menu_edits ORDER BY id').bind().all();
- return r.results.map(({id,data,version})=>({...JSON.parse(data),id,version}));
+ return r.results.map(({id,data,version})=>{
+  const entry=JSON.parse(data);
+  if(retiredPhoto(entry.photo))entry.photo='';
+  return {...entry,id,version};
+ });
 }
 export async function renderMenu(html,DB,referenceHtml=null){
  if(!DB)return html;

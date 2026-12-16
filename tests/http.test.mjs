@@ -210,3 +210,22 @@ test('plan sans traceur sur accès et réservation, avec zoom et itinéraire',as
  assert.equal(script.status,200);
  assert.match(await script.text(),/setPointerCapture/);
 });
+
+test('photos réelles : ancienne illustration retirée sans perdre la modification équipe',async t=>{
+ const env=environment();
+ const {call}=await http(t,env);
+ const {session}=await login(call,'dg',dgCode);
+ const before=await (await call('/api/carte/',{session})).json();
+ assert.equal(before.items.length,53);
+ assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,12);
+ assert.equal(before.items.filter(x=>['boissons','desserts'].includes(x.category)&&x.photo).length,19);
+ const item=before.items.find(x=>x.name==='Pastels');
+ const saved={...item,price:'8',photo:'/assets/carte/illustration-pastels.webp',shown:true};
+ env.sqlite.prepare('INSERT INTO site_menu_edits(id,data,version) VALUES(?,?,1)').run(item.id,JSON.stringify(saved));
+ const html=await (await call('/carte/',{session})).text();
+ assert.match(html,/Pastels<small>Viande ou poisson<\/small><\/span><\/span><strong>8 €/);
+ assert.doesNotMatch(html,/illustration-pastels\.webp/);
+ const home=await (await call('/',{session})).text();
+ assert.doesNotMatch(home,/studio-accueil-/);
+ assert.match(home,/fb-foutou-sauce\.webp/);
+});
