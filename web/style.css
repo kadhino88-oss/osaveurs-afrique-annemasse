@@ -497,3 +497,31 @@ body{background:var(--paper)}
 
 /* Récit de la fondatrice : portrait entier, sans recadrage. */
 .histoire-intro{align-items:center;margin-block:0 1.5rem}.histoire-intro figure{width:min(100%,24rem);justify-self:center}.histoire-intro figure .photo-signature img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}.histoire-texte{max-width:68ch;margin-inline:auto}.histoire-texte h3{margin-block:2rem .7rem}.histoire-texte ul{padding-inline-start:1.4em}
+
+/* Accueil : galerie décalée, images de la maison non recadrées. */
+.dish-carousel h2 em{color:#963e27}
+.dish-carousel .dish-carousel-intro{margin:.55rem 0 0;color:#6d4b3e}
+.dish-carousel-track{--dish-gap:clamp(.7rem,1.5vw,1.2rem);--dish-width:41%;position:relative;display:flex;align-items:flex-start;gap:var(--dish-gap);min-width:0;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-color:#aa6647 #f0e0ce;scrollbar-width:thin;padding:5px 0 14px}
+.dish-carousel-track::after{content:"";flex:0 0 calc(100% - var(--dish-width) - var(--dish-gap))}
+.dish-carousel[data-ready] .dish-carousel-track{scrollbar-width:none}
+.dish-carousel[data-ready] .dish-carousel-track::-webkit-scrollbar{display:none}
+.dish-carousel-card{flex:0 0 var(--dish-width);min-width:0;scroll-snap-align:start;border-radius:25px 25px 13px 13px;box-shadow:0 5px 12px #61321e1a;background:#fffaf0}
+.dish-carousel-card:nth-of-type(even){margin-top:clamp(.9rem,2.2vw,1.8rem)}
+.dish-carousel .dish-carousel-card img{display:block;aspect-ratio:1.49;object-fit:contain;background:#efdfce;transform:none}
+.dish-carousel-card>span{gap:.5rem;padding:clamp(.65rem,1.2vw,.92rem);line-height:1.25}
+.dish-carousel-card small{display:block;font-size:.78rem;font-weight:500;color:#6d4b3e;margin-top:.2rem}
+.dish-carousel-card:focus-visible{outline:3px solid #914b2e;outline-offset:-3px}
+.dish-carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:.4rem;color:#634431}
+.dish-carousel-controls[hidden]{display:none}
+.dish-carousel-dots,.dish-carousel-buttons{display:flex;align-items:center;gap:.38rem}
+.dish-carousel-dots i{width:.42rem;height:.42rem;border-radius:50%;background:#e1c7af;border:1px solid #a96a4c}
+.dish-carousel-dots .is-current{background:#903e28}
+.dish-carousel-count{font-size:.86rem;font-variant-numeric:tabular-nums}
+.dish-carousel-buttons button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid #d9ad91;background:#f8eada;color:#582818;font:700 1.04rem var(--sans);cursor:pointer}
+.dish-carousel-buttons button:hover,.dish-carousel-buttons button:focus-visible{background:#7e3828;color:#fffaf1}
+.dish-carousel-buttons button:focus-visible{outline:2px solid #7e3828;outline-offset:2px}
+.dish-carousel-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:720px){.dish-carousel-track{--dish-width:63%}}
+@media(max-width:385px){.dish-carousel-track{--dish-width:68%}.dish-carousel-card>span{font-size:.87rem}}
+.dish-carousel-buttons button[hidden]{display:none}
+.dish-carousel:not(:has([data-dish-card])){display:none}

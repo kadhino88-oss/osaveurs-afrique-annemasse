@@ -50,9 +50,13 @@ export async function renderMenu(html,DB,referenceHtml=null){
  if(!changes.length)return html;
  const menu=parseMenu(referenceHtml||html), merged=blend(menu,changes);
  const changed=new Map(changes.map(x=>[x.id,x]));
- html=html.replace(/<a class="plate-card" href="(?:carte\/)?#(plat-[a-z0-9-]+)"[^>]*>[\s\S]*?<\/a>/g,(card,id)=>{
+ html=html.replace(/<a class="plate-card(?: dish-carousel-card)?" href="(?:carte\/)?#(plat-[a-z0-9-]+)"[^>]*>[\s\S]*?<\/a>/g,(card,id)=>{
   const x=changed.get(id);if(!x)return card;
   if(!x.shown||!x.photo)return '';
+  if(card.includes(' data-dish-card>')){
+   return card.replace(/(<img\s[^>]*\bsrc=")[^"]+/,(_,prefix)=>prefix+esc(x.photo))
+    .replace(/<strong>[\s\S]*?<\/strong><small>[\s\S]*?<\/small><\/span><b>[\s\S]*?<\/b>/,()=>'<strong>'+esc(x.name)+'</strong>'+(x.description?'<small>'+esc(x.description)+'</small>':'')+'</span><b>'+esc(x.price)+' €</b>');
+  }
   return card.replace(/(<img\s[^>]*\bsrc=")[^"]+/,(_,prefix)=>prefix+esc(x.photo))
    .replace(/(<img\s[^>]*\balt=")[^"]*/,(_,prefix)=>prefix+esc(x.name))
    .replace(/<strong>[\s\S]*?<\/strong><b>[\s\S]*?<\/b>/,()=>'<strong>'+esc(x.name)+'</strong><b>'+esc(x.price)+' €</b>');

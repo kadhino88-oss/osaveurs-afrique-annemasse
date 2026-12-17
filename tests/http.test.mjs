@@ -185,10 +185,15 @@ test('carte : même accès restaurant, modifications persistées et carte publiq
  const changed=await (await call('/carte/',{session})).text();
  assert.match(changed,/Yassa poulet recette de test &amp; famille/);
  assert.match(changed,/18,50 €/);
- assert.match(await (await call('/',{session})).text(),/Yassa poulet recette de test &amp; famille/);
+ const home=await (await call('/',{session})).text();
+ assert.match(home,/data-dish-carousel/);
+ assert.match(home,/<strong>Yassa poulet recette de test &amp; famille<\/strong>[\s\S]{0,180}<b>18,50 €<\/b>/);
+ assert.match(home,/data-hero-film data-src="\/assets\/film-accueil\.mp4"/);
+ assert.match(home,/source src="\/assets\/fb-assiettes-en-video\.mp4"/);
  const hide={...change,shown:false,version:1};
  assert.equal((await call('/api/carte/',{data:hide,session})).status,200);
  assert.doesNotMatch(await (await call('/carte/',{session})).text(),/Yassa poulet recette de test/);
+ assert.doesNotMatch(await (await call('/',{session})).text(),/data-dish-card[^>]*>[\s\S]{0,180}yassa-poulet-oignons-olives-maison/);
  const fresh=await (await call('/api/carte/',{data:{...old,id:null,version:0,name:'Menu test local'},session})).json();
  assert.equal(fresh.ok,true);
  assert.match(await (await call('/carte/',{session})).text(),/Menu test local/);
