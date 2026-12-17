@@ -490,3 +490,7 @@ body{background:var(--paper)}
 .access-map-controls button{font:700 1.2rem/1 system-ui,sans-serif;min-width:44px;min-height:44px;background:#fff9f1;color:#5d281a;border:1px solid #dfbd9e;border-radius:10px}
 .access-map-controls button:disabled{opacity:.45}
 .access-map-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Keep the mobile trigger and restaurant name within compact screens. */
+@media(max-width:360px){.header .nav{gap:6px}.header .brand{gap:6px;font-size:1.05rem}.header .brand img{width:32px;height:32px;flex-shrink:0}.header .nav-mobile summary{padding-inline:9px}}
+@media(max-width:360px){.info-page a{overflow-wrap:anywhere}}
