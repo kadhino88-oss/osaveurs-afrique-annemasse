@@ -6,7 +6,8 @@ const decode=s=>s.replace(/&(amp|quot|apos|lt|gt|nbsp|#39|#160);/g,(_,x)=>({amp:
 const plain=s=>decode(s.replace(/<[^>]*>/g,'').trim());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const photoRe=/^\/assets\/carte\/[a-z0-9-]+\.webp$/;
-const retiredPhoto=photo=>typeof photo==='string'&&photo.startsWith('/assets/carte/illustration-')&&!['/assets/carte/illustration-degue.webp','/assets/carte/illustration-tarte-citron.webp'].includes(photo);
+const accompagnementIllustrations=new Set(['attieke','chikwangue','foutou','igname','oignon-piment','riz-blanc','riz-de-tchepe'].map(x=>'/assets/carte/illustration-'+x+'.webp'));
+const retiredPhoto=(photo,category)=>typeof photo==='string'&&photo.startsWith('/assets/carte/illustration-')&&!(category==='accompagnements'&&accompagnementIllustrations.has(photo))&&!['/assets/carte/illustration-degue.webp','/assets/carte/illustration-tarte-citron.webp'].includes(photo);
 const safeText=(v,max)=>typeof v==='string'&&v.trim().length<=max&&!/[\p{Cc}\p{Cf}\p{Cs}]/u.test(v)?v.trim():null;
 export function parseMenu(html){
  const categories=[],items=[],photos=new Map();
@@ -39,7 +40,7 @@ async function read(DB){
  const r=await DB.prepare('SELECT id,data,version FROM site_menu_edits ORDER BY id').bind().all();
  return r.results.map(({id,data,version})=>{
   const entry=JSON.parse(data);
-  if(retiredPhoto(entry.photo))entry.photo='';
+  if(retiredPhoto(entry.photo,entry.category))entry.photo='';
   return {...entry,id,version};
  });
 }

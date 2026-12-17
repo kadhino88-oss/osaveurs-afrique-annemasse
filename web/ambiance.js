@@ -29,32 +29,6 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting;schedule(); }).observe(carousel);
     buttons.hidden=false; sync();
   }
-  for (const ticker of document.querySelectorAll('[data-saveurs-ticker]')) {
-    const button=ticker.querySelector('[data-ticker-pause]');
-    const viewport=ticker.querySelector('.saveurs-ticker-window');
-    const icon=button?.querySelector('span');
-    if(!button||!icon||!viewport)continue;
-    let stationary=reduced.matches,paused=stationary;
-    const paint=()=>{
-      ticker.dataset.static=String(stationary);
-      ticker.dataset.paused=String(paused);
-      if(stationary)viewport.setAttribute('tabindex','0');
-      else viewport.removeAttribute('tabindex');
-      const label=paused?'Démarrer le défilement':'Mettre le défilement en pause';
-      button.setAttribute('aria-label',label);
-      button.title=label;
-      icon.textContent=paused?'▶':'Ⅱ';
-    };
-    button.addEventListener('click',()=>{
-      if(stationary){viewport.scrollLeft=0;stationary=false;paused=false;}
-      else paused=!paused;
-      paint();
-    });
-    reduced.addEventListener('change',()=>{
-      stationary=reduced.matches;paused=stationary;paint();
-    });
-    paint();ticker.dataset.ready='true';button.hidden=false;
-  }
   if (!reduced.matches && 'IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('has-entered');reveal.unobserve(entry.target); }
@@ -63,19 +37,6 @@
   }
 })();
 
-(() => {
- const hero=document.querySelector('[data-film-hero]'), media=hero?.querySelector('[data-hero-film]'), toggle=document.querySelector('[data-film-control]');
- if(!media||!toggle)return;
- const lowMotion=matchMedia('(prefers-reduced-motion: reduce)');
- let stopped=lowMotion.matches||navigator.connection?.saveData===true;
- const update=()=>{toggle.hidden=false;toggle.textContent=media.paused?'Lire la vidéo du restaurant':'Mettre la vidéo en pause';};
- const play=()=>{if(!media.getAttribute('src'))media.src=media.dataset.src;media.muted=true;media.play().catch(update);};
- media.addEventListener('play',update);media.addEventListener('pause',update);media.addEventListener('error',update);
- toggle.addEventListener('click',()=>{if(media.paused){stopped=false;play();}else{stopped=true;media.pause();}});
- lowMotion.addEventListener('change',e=>{if(e.matches){stopped=true;media.pause();}update();});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)media.pause();else if(!stopped)play();});
- update();if(!stopped)play();
-})();
 (() => {
   for (const carousel of document.querySelectorAll('[data-dish-carousel]')) {
     const track=carousel.querySelector('[data-dish-track]');

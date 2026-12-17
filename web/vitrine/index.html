@@ -7,12 +7,12 @@
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#fff7eb">
 <meta property="og:title" content="O’Saveurs d’Afrique | Restaurant africain à Annemasse">
 <meta property="og:description" content="Cuisine africaine au 14 B rue du Commerce à Annemasse. Sur place, à emporter ou en livraison.">
-<link rel="icon" href="assets/logo.webp"><link rel="stylesheet" href="style.css?v=bandeau-continu">
+<link rel="icon" href="assets/logo.webp"><link rel="stylesheet" href="style.css?v=lecture-en-boucle">
 <link rel="preload" href="assets/fraunces.ttf" as="font" type="font/ttf" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"O’Saveurs d’Afrique","servesCuisine":"Cuisine africaine","telephone":"+33 4 50 80 78 13","address":{"@type":"PostalAddress","streetAddress":"14 B rue du Commerce","addressLocality":"Annemasse","postalCode":"74100","addressCountry":"FR"},"hasMenu":"__SITE_ORIGIN__/carte/","acceptsReservations":true,"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"01:00"},"hasMap":"https://www.google.com/maps/search/?api=1&query=O%27Saveurs+d%27Afrique%2C+14+B+rue+du+Commerce%2C+74100+Annemasse"}
 </script>
-<script src="/ambiance.js?v=bandeau-continu" defer></script></head>
+<script src="/ambiance.js?v=lecture-en-boucle" defer></script></head>
 <body>
 <a href="#contenu" class="skip">Aller au contenu</a>
 
@@ -25,7 +25,7 @@
 </header>
 <main id="contenu">
 <section class="hero hero-video" id="accueil" aria-labelledby="titre" data-film-hero>
-<div class="hero-film-back" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/film-accueil-affiche.webp" data-hero-film data-src="/assets/film-accueil.mp4"></video></div>
+<div class="hero-film-back" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="/assets/film-accueil-affiche.webp" data-hero-film><source src="/assets/film-accueil.mp4" type="video/mp4"></video></div>
 <div class="festive-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wrap hero-grid">
 <div class="intro"><div class="hero-lead">
@@ -42,10 +42,11 @@
 </section>
 <section class="saveurs-ticker" id="bandeau-saveurs" aria-label="À découvrir chez O’Saveurs d’Afrique" data-saveurs-ticker>
  <div class="wrap saveurs-ticker-inner">
-  <div class="saveurs-ticker-window" tabindex="0" role="group" aria-label="Liste des spécialités">
+  <input class="saveurs-ticker-check" id="pause-saveurs" type="checkbox" aria-label="Mettre le bandeau en pause">
+  <div class="saveurs-ticker-window" role="group" aria-label="Liste des spécialités">
    <div class="saveurs-ticker-track"><ul class="saveurs-ticker-line"><li>Foutou et sa sauce graine</li><li>Attiéké et poisson grillé</li><li>Garba au thon, à savourer</li><li>Place à la soupe du pêcheur</li><li>Des ailes de poulet à partager</li><li>À table à Annemasse !</li></ul><ul class="saveurs-ticker-line saveurs-ticker-copy" aria-hidden="true"><li>Foutou et sa sauce graine</li><li>Attiéké et poisson grillé</li><li>Garba au thon, à savourer</li><li>Place à la soupe du pêcheur</li><li>Des ailes de poulet à partager</li><li>À table à Annemasse !</li></ul></div>
   </div>
-  <button type="button" class="saveurs-ticker-pause" aria-label="Mettre le défilement en pause" data-ticker-pause hidden><span aria-hidden="true">Ⅱ</span></button>
+  <label for="pause-saveurs" class="saveurs-ticker-pause" aria-hidden="true"><span class="ticker-stop">Ⅱ</span><span class="ticker-go">▶</span></label>
  </div>
 </section>
 <section class="quick" aria-label="Informations utiles">
@@ -71,10 +72,9 @@
 <section class="wrap food-live" id="en-images" aria-labelledby="food-live-title">
  <div class="section-title"><div><p class="eyebrow"><span></span> À TABLE CHEZ O’SAVEURS</p><h2 id="food-live-title">Un avant-goût d’O’Saveurs.</h2></div><p>Des assiettes généreuses, des tables à partager. Découvrez ce qui se sert à Annemasse.</p></div>
  <div class="food-live-layout">
-  <figure class="food-live-reel"><video controls muted playsinline preload="none" width="400" height="486" poster="/assets/fb-assiettes-video-affiche.webp" aria-label="Vidéo sans son : présentation des assiettes du restaurant"><source src="/assets/fb-assiettes-en-video.mp4" type="video/mp4"></video><figcaption>Les assiettes en mouvement · <a href="https://www.facebook.com/reel/1337949334215991/">Voir la vidéo originale</a></figcaption></figure>
+  <figure class="food-live-reel"><video autoplay muted loop playsinline preload="metadata" width="400" height="486" poster="/assets/fb-assiettes-video-affiche.webp" aria-label="Vidéo sans son : présentation des assiettes du restaurant"><source src="/assets/fb-assiettes-en-video.mp4" type="video/mp4"></video></figure>
   <div class="home-film-note"><p class="eyebrow">AU RESTAURANT</p><h3>Des plats préparés pour être partagés.</h3><p>Une table pour deux, un repas en famille ou une grande tablée entre amis : retrouvez-nous à la Galerie Pasteur, à Annemasse.</p><div class="actions"><a class="button clay" href="reserver/">Réserver une table</a><a class="button plain" href="restaurant/">Découvrir le restaurant</a></div></div>
  </div>
- <p class="photo-credit">Vidéo originale : <a href="https://www.facebook.com/people/Osaveurs-dAfrique-annemasse/100041947853911/?sk=photos">O’Saveurs d’Afrique sur Facebook</a>.</p>
 </section>
 <section class="menu wrap" id="carte" aria-labelledby="menu-title">
 <div class="section-title">

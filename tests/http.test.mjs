@@ -188,7 +188,9 @@ test('carte : même accès restaurant, modifications persistées et carte publiq
  const home=await (await call('/',{session})).text();
  assert.match(home,/data-dish-carousel/);
  assert.match(home,/<strong>Mafé poulet recette de test &amp; famille<\/strong>[\s\S]{0,180}<b>18,50 €<\/b>/);
- assert.match(home,/data-hero-film data-src="\/assets\/film-accueil\.mp4"/);
+ assert.match(home,/data-hero-film><source src="\/assets\/film-accueil\.mp4"/);
+ assert.equal([...home.matchAll(/<video autoplay muted loop playsinline[^>]*>/g)].length,2);
+ assert.doesNotMatch(home,/<video[^>]+\bcontrols\b|data-film-control|Voir la vidéo originale|Vidéo originale :/);
  assert.match(home,/source src="\/assets\/fb-assiettes-en-video\.mp4"/);
  const hide={...change,shown:false,version:1};
  assert.equal((await call('/api/carte/',{data:hide,session})).status,200);
@@ -222,8 +224,13 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  const {session}=await login(call,'dg',dgCode);
  const before=await (await call('/api/carte/',{session})).json();
  assert.equal(before.items.length,53);
- assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,15);
+ assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,22);
  assert.equal(before.items.filter(x=>['boissons','desserts'].includes(x.category)&&x.photo).length,19);
+ assert.equal(before.items.filter(x=>x.category==='accompagnements'&&x.photo).length,8);
+ const carteSoupe=await (await call('/carte/',{session})).text();
+ assert.match(carteSoupe,/<figcaption class="media-source">Soupe de queue de veau et de tripes<\/figcaption>/);
+ assert.doesNotMatch(carteSoupe,/Source de la photo :|photo du TikTok/);
+ for(const x of before.items.filter(x=>x.category==='accompagnements')) assert.equal((await call(x.photo,{session})).status,200,x.name);
  const item=before.items.find(x=>x.name==='Pastels');
  const saved={...item,price:'8',photo:'/assets/carte/illustration-pastels.webp',shown:true};
  env.sqlite.prepare('INSERT INTO site_menu_edits(id,data,version) VALUES(?,?,1)').run(item.id,JSON.stringify(saved));
