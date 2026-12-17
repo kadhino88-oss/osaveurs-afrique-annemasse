@@ -78,10 +78,14 @@
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     let index=0, destination=null, paused=reduced.matches, visible=false, hovering=false, focused=false, timer;
     const position=card=>card.offsetLeft-track.clientLeft;
-    const paint=()=>{count.textContent=(index+1)+' / '+cards.length;dots.forEach((dot,n)=>dot.classList.toggle('is-current',n===index));};
+    const paint=()=>{
+      count.textContent=(index+1)+' / '+cards.length;
+      dots.forEach((dot,n)=>dot.classList.toggle('is-current',n===index));
+      cards.forEach((card,n)=>card.classList.toggle('is-featured',n===index));
+    };
     const nearest=()=>cards.reduce((best,card,n)=>Math.abs(position(card)-track.scrollLeft)<Math.abs(position(cards[best])-track.scrollLeft)?n:best,0);
     const stop=()=>{clearTimeout(timer);timer=undefined;};
-    const schedule=()=>{stop();if(!paused&&!reduced.matches&&visible&&!hovering&&!focused&&!document.hidden)timer=setTimeout(()=>go(index+1),6100);};
+    const schedule=()=>{stop();if(!paused&&!reduced.matches&&visible&&!hovering&&!focused&&!document.hidden)timer=setTimeout(()=>go(index+1),4100);};
     const reflect=()=>{play.textContent=paused?'▶':'Ⅱ';play.setAttribute('aria-label',paused?'Reprendre le carrousel':'Pause du carrousel');play.title=play.getAttribute('aria-label');schedule();};
     const go=(n,manual=false)=>{
       index=(n+cards.length)%cards.length;destination=index;

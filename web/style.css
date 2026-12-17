@@ -540,3 +540,14 @@ body{background:var(--paper)}
 .home-film-note .actions{margin-top:1rem}
 .menu-layout.home-menu-text{grid-template-columns:minmax(0,1fr)}
 @media(max-width:760px){.dish-carousel-track{--dish-width:83%}.food-live-layout{grid-template-columns:minmax(0,1fr)}.home-film-note .actions{flex-wrap:wrap}}
+
+/* Le carrousel donne du mouvement à la carte, sans zoom ni recadrage de la photo. */
+.dish-carousel-track{padding-block:12px 16px}
+.dish-carousel-card.is-featured{border-color:#bc7954;box-shadow:0 8px 19px #71371c2d}
+.dish-carousel-dots .is-current{width:1.25rem;border-radius:999px}
+@media(prefers-reduced-motion:no-preference){
+ .dish-carousel-card{transition:border-color .28s ease,box-shadow .4s ease,transform .42s ease;transform-origin:center 75%}
+ .dish-carousel-card.is-featured{animation:assiette-en-vedette .64s cubic-bezier(.2,.65,.25,1) both}
+ .dish-carousel-dots i{transition:width .36s ease,background-color .3s ease}
+ @keyframes assiette-en-vedette{from{transform:translateY(6px) rotate(.75deg)}55%{transform:translateY(-5px) rotate(-.28deg)}to{transform:translateY(-3px) rotate(0)}}
+}
