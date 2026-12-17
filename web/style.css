@@ -540,7 +540,3 @@ body{background:var(--paper)}
 .home-film-note .actions{margin-top:1rem}
 .menu-layout.home-menu-text{grid-template-columns:minmax(0,1fr)}
 @media(max-width:760px){.dish-carousel-track{--dish-width:83%}.food-live-layout{grid-template-columns:minmax(0,1fr)}.home-film-note .actions{flex-wrap:wrap}}
-
-/* Les cinq nouvelles photos d’accueil gardent l’assiette et le cadrage d’origine. */
-.dish-carousel .dish-carousel-card img{width:100%;height:clamp(235px,36vw,425px);aspect-ratio:auto;object-fit:contain;background:#f0e4d6}
-@media(max-width:760px){.dish-carousel .dish-carousel-card img{height:clamp(228px,83vw,380px)}}
