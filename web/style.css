@@ -494,3 +494,6 @@ body{background:var(--paper)}
 /* Keep the mobile trigger and restaurant name within compact screens. */
 @media(max-width:360px){.header .nav{gap:6px}.header .brand{gap:6px;font-size:1.05rem}.header .brand img{width:32px;height:32px;flex-shrink:0}.header .nav-mobile summary{padding-inline:9px}}
 @media(max-width:360px){.info-page a{overflow-wrap:anywhere}}
+
+/* Récit de la fondatrice : portrait entier, sans recadrage. */
+.histoire-intro{align-items:center;margin-block:0 1.5rem}.histoire-intro figure{width:min(100%,24rem);justify-self:center}.histoire-intro figure .photo-signature img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}.histoire-texte{max-width:68ch;margin-inline:auto}.histoire-texte h3{margin-block:2rem .7rem}.histoire-texte ul{padding-inline-start:1.4em}

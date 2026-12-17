@@ -217,7 +217,7 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  const {session}=await login(call,'dg',dgCode);
  const before=await (await call('/api/carte/',{session})).json();
  assert.equal(before.items.length,53);
- assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,12);
+ assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,15);
  assert.equal(before.items.filter(x=>['boissons','desserts'].includes(x.category)&&x.photo).length,19);
  const item=before.items.find(x=>x.name==='Pastels');
  const saved={...item,price:'8',photo:'/assets/carte/illustration-pastels.webp',shown:true};
@@ -228,4 +228,22 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  const home=await (await call('/',{session})).text();
  assert.doesNotMatch(home,/studio-accueil-/);
  assert.match(home,/fb-foutou-sauce\.webp/);
+});
+
+test('O’Saveurs : les nouvelles assiettes, le portrait et le récit sont servis',async t=>{
+ const {call}=await http(t,environment());
+ const {session}=await login(call,'dg',dgCode);
+ const rest=await (await call('/restaurant/',{session})).text();
+ assert.match(rest,/Mon histoire, ma passion/);
+ assert.match(rest,/Le Mahou/);
+ assert.match(rest,/La Base 225/);
+ assert.match(rest,/masso-toure-en-cuisine-maison\.webp/);
+ const carte=await (await call('/carte/',{session})).text();
+ const names=['samoussa-gesiers-poivrons','mafe-poulet-arachide','tilapia-grille-attieke','soupe-pintade','capitaine-grille-attieke','yassa-poulet-oignons-olives','placali-gombo','tilapia-frit','soupe-tripes-pieds-veau'];
+ for(const name of names){
+  assert.ok(carte.includes(name+'-maison.webp'),name);
+  const photo=await call('/assets/carte/'+name+'-maison.webp',{session});
+  assert.equal(photo.status,200,name);
+ }
+ assert.equal((await call('/assets/masso-toure-en-cuisine-maison.webp',{session})).status,200);
 });
