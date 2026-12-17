@@ -176,24 +176,24 @@ test('carte : même accès restaurant, modifications persistées et carte publiq
  const menu=await (await call('/api/carte/',{session})).json();
  assert.equal(menu.items.length,53);
  assert.equal(menu.items.find(x=>x.id==='plat-eau-bouteille')?.price,'2');
- const old=menu.items.find(x=>x.name==='Mafé poulet');
- const change={...old,price:'18,50',name:'Mafé poulet recette de test & famille'};
+ const old=menu.items.find(x=>x.name==='Poulet braisé');
+ const change={...old,price:'18,50',name:'Poulet braisé recette de test & famille'};
  assert.equal((await call('/api/carte/',{data:change,session,headers:{origin:'https://autre.example'}})).status,403);
  assert.equal((await call('/api/carte/',{data:{...change,photo:'https://autre.example/photo.webp'},session})).status,400);
  assert.equal((await call('/api/carte/',{data:change,session})).status,200);
  assert.equal((await call('/api/carte/',{data:change,session})).status,409);
  const changed=await (await call('/carte/',{session})).text();
- assert.match(changed,/Mafé poulet recette de test &amp; famille/);
+ assert.match(changed,/Poulet braisé recette de test &amp; famille/);
  assert.match(changed,/18,50 €/);
  const home=await (await call('/',{session})).text();
  assert.match(home,/data-dish-carousel/);
- assert.match(home,/<strong>Mafé poulet recette de test &amp; famille<\/strong>[\s\S]{0,180}<b>18,50 €<\/b>/);
+ assert.match(home,/<span>Poulet braisé recette de test &amp; famille(?:<small>[^<]*<\/small>)?<\/span><strong>18,50 €<\/strong>/);
  assert.match(home,/data-hero-film data-src="\/assets\/film-accueil\.mp4"/);
  assert.match(home,/source src="\/assets\/fb-assiettes-en-video\.mp4"/);
  const hide={...change,shown:false,version:1};
  assert.equal((await call('/api/carte/',{data:hide,session})).status,200);
- assert.doesNotMatch(await (await call('/carte/',{session})).text(),/Mafé poulet recette de test/);
- assert.doesNotMatch(await (await call('/',{session})).text(),/data-dish-card[^>]*>[\s\S]{0,180}mafe-poulet-arachide-maison/);
+ assert.doesNotMatch(await (await call('/carte/',{session})).text(),/Poulet braisé recette de test/);
+ assert.doesNotMatch(await (await call('/',{session})).text(),/Poulet braisé recette de test/);
  const fresh=await (await call('/api/carte/',{data:{...old,id:null,version:0,name:'Menu test local'},session})).json();
  assert.equal(fresh.ok,true);
  assert.match(await (await call('/carte/',{session})).text(),/Menu test local/);
@@ -233,9 +233,9 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  const home=await (await call('/',{session})).text();
  assert.doesNotMatch(home,/studio-accueil-/);
  assert.doesNotMatch(home,/class="food-live-photos"|class="food-photos"|fb-foutou-sauce\.webp/);
- assert.match(home,/capitaine-grille-attieke-maison\.webp/);
- assert.match(home,/placali-gombo-maison\.webp/);
- assert.equal([...home.matchAll(/data-dish-card><img src="([^"]+)"/g)].map(m=>m[1]).filter((url,i,all)=>all.indexOf(url)===i).length,4);
+ assert.match(home,/accueil-poulet-braise-riz-blanc\.webp/);
+ assert.match(home,/accueil-pecheur-attieke-palme\.webp/);
+ assert.equal([...home.matchAll(/data-dish-card><img src="([^"]+)"/g)].map(m=>m[1]).filter((url,i,all)=>all.indexOf(url)===i).length,5);
 });
 
 test('O’Saveurs : les nouvelles assiettes, le portrait et le récit sont servis',async t=>{
