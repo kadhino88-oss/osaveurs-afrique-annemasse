@@ -525,3 +525,18 @@ body{background:var(--paper)}
 @media(max-width:385px){.dish-carousel-track{--dish-width:68%}.dish-carousel-card>span{font-size:.87rem}}
 .dish-carousel-buttons button[hidden]{display:none}
 .dish-carousel:not(:has([data-dish-card])){display:none}
+
+/* Accueil : une seule galerie de plats, avec des légendes vérifiées. */
+.dish-carousel-track{--dish-width:55%;--dish-gap:clamp(.75rem,1.7vw,1.35rem)}
+.dish-carousel-card,.dish-carousel-card:nth-of-type(even){margin-top:0;border-radius:30px 30px 16px 16px}
+.dish-carousel .dish-carousel-card img{height:auto;aspect-ratio:auto}
+.dish-carousel-card>span{align-items:flex-start;min-height:3.7rem}
+.dish-carousel-card>span>span{min-width:0}
+.dish-carousel-card strong{font:600 clamp(1.02rem,2.4vw,1.46rem) var(--serif)}
+.food-live-layout{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:center;gap:clamp(1rem,4vw,3.5rem)}
+.food-live-reel{width:min(100%,300px);margin:0 auto}
+.home-film-note{padding:clamp(1rem,3vw,2rem);border-radius:22px;background:#f7ead9}
+.home-film-note h3{font-size:clamp(1.6rem,3.2vw,2.5rem);margin:.2rem 0 .65rem}
+.home-film-note .actions{margin-top:1rem}
+.menu-layout.home-menu-text{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.dish-carousel-track{--dish-width:83%}.food-live-layout{grid-template-columns:minmax(0,1fr)}.home-film-note .actions{flex-wrap:wrap}}
