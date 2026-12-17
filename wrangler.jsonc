@@ -21,8 +21,14 @@
   ],
   "keep_vars": true,
   "vars": {
-    "SITE_ORIGIN": "https://osaveurs-afrique-annemasse.kadhino88.workers.dev",
+    "SITE_ORIGIN": "https://osaveursdafrique.com",
     "VITRINE_PUBLIC": "enabled",
     "PUBLIC_AVAILABILITY": "enabled"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "osaveursdafrique.com",
+      "custom_domain": true
+    }
+  ]
 }
