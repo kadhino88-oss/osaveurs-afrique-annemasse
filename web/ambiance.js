@@ -30,18 +30,30 @@
     buttons.hidden=false; sync();
   }
   for (const ticker of document.querySelectorAll('[data-saveurs-ticker]')) {
-    const button = ticker.querySelector('[data-ticker-pause]');
-    const icon = button?.querySelector('span');
-    if (!button || !icon) continue;
-    const setPaused = paused => {
-      ticker.dataset.paused = String(paused);
-      button.setAttribute('aria-pressed', String(paused));
-      button.title = paused ? 'Reprendre le défilement' : 'Mettre le défilement en pause';
-      icon.textContent = paused ? '▶' : 'Ⅱ';
+    const button=ticker.querySelector('[data-ticker-pause]');
+    const viewport=ticker.querySelector('.saveurs-ticker-window');
+    const icon=button?.querySelector('span');
+    if(!button||!icon||!viewport)continue;
+    let stationary=reduced.matches,paused=stationary;
+    const paint=()=>{
+      ticker.dataset.static=String(stationary);
+      ticker.dataset.paused=String(paused);
+      if(stationary)viewport.setAttribute('tabindex','0');
+      else viewport.removeAttribute('tabindex');
+      const label=paused?'Démarrer le défilement':'Mettre le défilement en pause';
+      button.setAttribute('aria-label',label);
+      button.title=label;
+      icon.textContent=paused?'▶':'Ⅱ';
     };
-    setPaused(false);
-    button.addEventListener('click', () => setPaused(ticker.dataset.paused !== 'true'));
-    ticker.dataset.ready = 'true'; button.hidden = false;
+    button.addEventListener('click',()=>{
+      if(stationary){viewport.scrollLeft=0;stationary=false;paused=false;}
+      else paused=!paused;
+      paint();
+    });
+    reduced.addEventListener('change',()=>{
+      stationary=reduced.matches;paused=stationary;paint();
+    });
+    paint();ticker.dataset.ready='true';button.hidden=false;
   }
   if (!reduced.matches && 'IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => entries.forEach(entry => {

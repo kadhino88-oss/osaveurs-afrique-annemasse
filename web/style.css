@@ -269,25 +269,26 @@ body{background:var(--paper)}
 }
 
 /* Un bandeau éditorial animé, sans masquer les photos ni les boutons principaux. */
-.saveurs-ticker{background:#723722;color:#fff8e9;border-top:1px solid #a75837;border-bottom:1px solid #a75837}
-.saveurs-ticker-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:5px 0;min-height:54px}
-.saveurs-ticker-window{min-width:0;overflow:hidden}
-.saveurs-ticker-track{display:flex}
-.saveurs-ticker-line{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 0;margin:0;padding:0;list-style:none;color:inherit;font-family:var(--serif);font-size:clamp(1.06rem,1.7vw,1.42rem)}
-.saveurs-ticker-line li{display:inline-flex;align-items:center;gap:clamp(.7rem,2vw,1.7rem);padding-inline-end:clamp(.7rem,2vw,1.7rem)}
-.saveurs-ticker-line li::after{content:"";width:.32em;height:.32em;background:#efbe77;transform:rotate(45deg);flex:none}
+/* Une seule ligne, même avant le chargement du script. */
+.saveurs-ticker{background:#723722;color:#fff8e9;border-block:1px solid #a75837}
+.saveurs-ticker-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;min-height:54px}
+.saveurs-ticker-window{min-width:0;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.saveurs-ticker-window::-webkit-scrollbar{display:none}
+.saveurs-ticker-window:focus-visible{outline:2px solid #fff1b9;outline-offset:-2px}
+.saveurs-ticker-track{display:flex;width:max-content}
+.saveurs-ticker-line{display:flex;flex-wrap:nowrap;flex:none;align-items:center;white-space:nowrap;margin:0;padding:0;list-style:none;color:inherit;font-family:var(--serif);font-size:clamp(1.04rem,1.7vw,1.36rem);line-height:1.5}
+.saveurs-ticker-line li{display:inline-flex;align-items:center;gap:clamp(.72rem,1.6vw,1.38rem);padding-inline-end:clamp(.72rem,1.6vw,1.38rem)}
+.saveurs-ticker-line li::after{content:"";width:1.13em;height:1.13em;flex:none;border-radius:50%;border:1px solid #efc180;background:#fff8e9 url('/assets/logo.webp') center/84% auto no-repeat}
 .saveurs-ticker-copy{display:none}
-.saveurs-ticker-pause{width:42px;height:42px;border:1px solid #efc1809c;border-radius:50%;color:inherit;background:#582b1c;cursor:pointer;font-family:var(--sans);font-size:1.02rem}
+.saveurs-ticker-pause{width:44px;height:44px;border:1px solid #efc1809c;border-radius:50%;color:inherit;background:#582b1c;cursor:pointer;font-family:var(--sans);font-size:1rem}
 .saveurs-ticker-pause:focus-visible{outline:2px solid #fff1b9;outline-offset:2px}
-@keyframes saveurs-defilement{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:no-preference){
- [data-saveurs-ticker][data-ready="true"] .saveurs-ticker-track{width:max-content;animation:saveurs-defilement 34s linear infinite}
- [data-saveurs-ticker][data-ready="true"] .saveurs-ticker-line{flex-wrap:nowrap;flex:none;white-space:nowrap}
- [data-saveurs-ticker][data-ready="true"] .saveurs-ticker-copy{display:flex}
- [data-saveurs-ticker][data-paused="true"] .saveurs-ticker-track,.saveurs-ticker-window:hover .saveurs-ticker-track{animation-play-state:paused}
-}
-@media(prefers-reduced-motion:reduce){.saveurs-ticker-pause{display:none}}
-@media(max-width:600px){.saveurs-ticker-inner{min-height:52px;gap:6px}.saveurs-ticker-pause{width:39px;height:39px}}
+@keyframes saveurs-defilement{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.saveurs-ticker[data-ready="true"][data-static="false"] .saveurs-ticker-window{overflow:hidden}
+.saveurs-ticker[data-ready="true"][data-static="false"] .saveurs-ticker-track{animation:saveurs-defilement 32s linear infinite}
+.saveurs-ticker[data-ready="true"][data-static="false"] .saveurs-ticker-copy{display:flex}
+.saveurs-ticker[data-paused="true"] .saveurs-ticker-track{animation-play-state:paused!important}
+@media(max-width:600px){.saveurs-ticker-inner{min-height:52px;gap:5px}}
+
 
 /* Cadrage dédié aux boissons : images entières, légendes hors du cadre. */
 #boissons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.5vw,18px)}
