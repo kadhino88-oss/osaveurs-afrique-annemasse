@@ -226,12 +226,14 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  const {session}=await login(call,'dg',dgCode);
  const before=await (await call('/api/carte/',{session})).json();
  assert.equal(before.items.length,53);
- assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,24);
+ assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,26);
  assert.equal(before.items.filter(x=>['boissons','desserts'].includes(x.category)&&x.photo).length,19);
  assert.equal(before.items.filter(x=>x.category==='accompagnements'&&x.photo).length,8);
  assert.equal(before.items.find(x=>x.name==='Tchèpe rouge au poisson').photo,'/assets/carte/tchepe-poisson-maison.webp');
  assert.equal(before.items.find(x=>x.name==='Poulet braisé').photo,'/assets/carte/poulet-braise-riz-blanc-maison.webp');
- assert.equal(before.items.find(x=>x.name==='Tchèpe rouge à la viande').photo,'');
+ assert.equal(before.items.find(x=>x.name==='Tchèpe rouge à la viande').photo,'/assets/carte/tchepe-viande-maison.webp');
+ assert.equal(before.items.find(x=>x.name==='Spaghetti rognon ou gésiers').photo,'/assets/carte/spaghettis-rognon-maison.webp');
+ for(const path of ['/assets/carte/tchepe-viande-maison.webp','/assets/carte/spaghettis-rognon-maison.webp']) assert.equal((await call(path,{session})).status,200,path);
  const carteSoupe=await (await call('/carte/',{session})).text();
  assert.equal(before.items.filter(x=>x.name==='Soupe de tripes et de queue de veau').length,1);
  assert.equal(before.items.find(x=>x.name==='Soupe de tripes et de queue de veau')?.price,'17');
@@ -252,7 +254,10 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  assert.match(home,/Accompagné de sauce gombo/);
  assert.match(home,/capitaine-grille-attieke-maison\.webp/);
  assert.match(home,/placali-gombo-maison\.webp/);
- assert.equal([...home.matchAll(/data-dish-card><img src="([^"]+)"/g)].map(m=>m[1]).filter((url,i,all)=>all.indexOf(url)===i).length,4);
+ const carouselPhotos=[...home.matchAll(/data-dish-card>(?:<picture[^>]*>)?<img src="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(carouselPhotos.length,6);
+ assert.equal(new Set(carouselPhotos).size,6);
+ assert.ok(carouselPhotos.includes("/assets/carte/tchepe-viande-maison.webp"));
 });
 
 test('O’Saveurs : les nouvelles assiettes, le portrait et le récit sont servis',async t=>{
