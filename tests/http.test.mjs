@@ -191,6 +191,8 @@ test('carte : même accès restaurant, modifications persistées et carte publiq
  assert.match(home,/data-hero-film><source src="\/assets\/film-accueil\.mp4"/);
  assert.equal([...home.matchAll(/<video autoplay muted loop playsinline[^>]*>/g)].length,2);
  assert.doesNotMatch(home,/<video[^>]+\bcontrols\b|data-film-control|Voir la vidéo originale|Vidéo originale :/);
+ assert.equal((home.match(/<a[^>]+class="button [^"]+"[^>]*>Réserver une table<\/a>/g)||[]).length,1);
+ assert.doesNotMatch(home,/class="mobile-actions"|class="ticker-stop"/);
  assert.match(home,/source src="\/assets\/fb-assiettes-en-video\.mp4"/);
  const hide={...change,shown:false,version:1};
  assert.equal((await call('/api/carte/',{data:hide,session})).status,200);
@@ -228,7 +230,9 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  assert.equal(before.items.filter(x=>['boissons','desserts'].includes(x.category)&&x.photo).length,19);
  assert.equal(before.items.filter(x=>x.category==='accompagnements'&&x.photo).length,8);
  const carteSoupe=await (await call('/carte/',{session})).text();
- assert.match(carteSoupe,/<figcaption class="media-source">Soupe de queue de veau et de tripes<\/figcaption>/);
+ assert.equal(before.items.filter(x=>x.name==='Soupe de tripes et de queue de veau').length,1);
+ assert.equal(before.items.find(x=>x.name==='Soupe de tripes et de queue de veau')?.price,'17');
+ assert.doesNotMatch(carteSoupe,/class="plate-card sauce-photo"|Soupe de tripes et de pieds de veau/);
  assert.doesNotMatch(carteSoupe,/Source de la photo :|photo du TikTok/);
  for(const x of before.items.filter(x=>x.category==='accompagnements')) assert.equal((await call(x.photo,{session})).status,200,x.name);
  const item=before.items.find(x=>x.name==='Pastels');

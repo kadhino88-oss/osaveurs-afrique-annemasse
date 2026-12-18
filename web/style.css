@@ -271,7 +271,7 @@ body{background:var(--paper)}
 /* Un bandeau éditorial animé, sans masquer les photos ni les boutons principaux. */
 /* Une seule ligne, même avant le chargement du script. */
 .saveurs-ticker{background:#723722;color:#fff8e9;border-block:1px solid #a75837}
-.saveurs-ticker-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;min-height:54px}
+.saveurs-ticker-inner{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:54px}
 .saveurs-ticker-window{min-width:0;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .saveurs-ticker-window::-webkit-scrollbar{display:none}
 .saveurs-ticker-window:focus-visible{outline:2px solid #fff1b9;outline-offset:-2px}
@@ -284,12 +284,9 @@ body{background:var(--paper)}
 .saveurs-ticker-track{animation:saveurs-defilement 32s linear infinite}
 @keyframes saveurs-defilement{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .saveurs-ticker-check{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
-.saveurs-ticker-pause{width:44px;height:44px;display:grid;place-items:center;border:1px solid #efc1809c;border-radius:50%;color:inherit;background:#582b1c;cursor:pointer;font-family:var(--sans);font-size:1rem}
+.saveurs-ticker-pause{position:absolute;inset:0;cursor:pointer}
 .saveurs-ticker-check:focus-visible ~ .saveurs-ticker-pause{outline:2px solid #fff1b9;outline-offset:2px}
-.saveurs-ticker-pause .ticker-go{display:none}
 .saveurs-ticker-check:checked ~ .saveurs-ticker-window .saveurs-ticker-track{animation-play-state:paused}
-.saveurs-ticker-check:checked ~ .saveurs-ticker-pause .ticker-go{display:inline}
-.saveurs-ticker-check:checked ~ .saveurs-ticker-pause .ticker-stop{display:none}
 @media(prefers-reduced-motion:reduce){.saveurs-ticker-track{animation-duration:48s}}
 .catalogue-image-note{color:#704e3e;font-size:.86rem;margin:.1rem 0 .7rem}
 
@@ -555,3 +552,5 @@ body{background:var(--paper)}
  .dish-carousel-dots i{transition:width .36s ease,background-color .3s ease}
  @keyframes assiette-en-vedette{from{transform:translateY(6px) rotate(.75deg)}55%{transform:translateY(-5px) rotate(-.28deg)}to{transform:translateY(-3px) rotate(0)}}
 }
+
+@media(max-width:620px){body:has(#bandeau-saveurs) .footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
