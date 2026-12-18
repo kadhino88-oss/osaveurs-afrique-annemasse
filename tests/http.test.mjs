@@ -226,9 +226,12 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  const {session}=await login(call,'dg',dgCode);
  const before=await (await call('/api/carte/',{session})).json();
  assert.equal(before.items.length,53);
- assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,22);
+ assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,24);
  assert.equal(before.items.filter(x=>['boissons','desserts'].includes(x.category)&&x.photo).length,19);
  assert.equal(before.items.filter(x=>x.category==='accompagnements'&&x.photo).length,8);
+ assert.equal(before.items.find(x=>x.name==='Tchèpe rouge au poisson').photo,'/assets/carte/tchepe-poisson-maison.webp');
+ assert.equal(before.items.find(x=>x.name==='Poulet braisé').photo,'/assets/carte/poulet-braise-riz-blanc-maison.webp');
+ assert.equal(before.items.find(x=>x.name==='Tchèpe rouge à la viande').photo,'');
  const carteSoupe=await (await call('/carte/',{session})).text();
  assert.equal(before.items.filter(x=>x.name==='Soupe de tripes et de queue de veau').length,1);
  assert.equal(before.items.find(x=>x.name==='Soupe de tripes et de queue de veau')?.price,'17');

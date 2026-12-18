@@ -553,4 +553,8 @@ body{background:var(--paper)}
  @keyframes assiette-en-vedette{from{transform:translateY(6px) rotate(.75deg)}55%{transform:translateY(-5px) rotate(-.28deg)}to{transform:translateY(-3px) rotate(0)}}
 }
 
-@media(max-width:620px){body:has(#bandeau-saveurs) .footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
+@media(max-width:620px){body:not(:has(.mobile-actions))>.footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
+
+/* Avis accessibles directement à la source, sans graphique figé. */
+.review-link{display:flex;gap:1rem 1.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.review-link h2{margin:0}
