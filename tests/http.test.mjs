@@ -226,13 +226,15 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  const {session}=await login(call,'dg',dgCode);
  const before=await (await call('/api/carte/',{session})).json();
  assert.equal(before.items.length,53);
- assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,26);
+ assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,27);
  assert.equal(before.items.filter(x=>['boissons','desserts'].includes(x.category)&&x.photo).length,19);
  assert.equal(before.items.filter(x=>x.category==='accompagnements'&&x.photo).length,8);
  assert.equal(before.items.find(x=>x.name==='Tchèpe rouge au poisson').photo,'/assets/carte/tchepe-poisson-maison.webp');
  assert.equal(before.items.find(x=>x.name==='Poulet braisé').photo,'/assets/carte/poulet-braise-riz-blanc-maison.webp');
  assert.equal(before.items.find(x=>x.name==='Tchèpe rouge à la viande').photo,'/assets/carte/tchepe-viande-maison.webp');
  assert.equal(before.items.find(x=>x.name==='Spaghetti rognon ou gésiers').photo,'/assets/carte/spaghettis-rognon-maison.webp');
+ assert.equal(before.items.find(x=>x.name==='Capitaine braisé').photo,'/assets/carte/capitaine-braise-attieke-maison.webp');
+ assert.equal((await call('/assets/carte/capitaine-braise-attieke-maison.webp',{session})).status,200);
  for(const path of ['/assets/carte/tchepe-viande-maison.webp','/assets/carte/spaghettis-rognon-maison.webp']) assert.equal((await call(path,{session})).status,200,path);
  const carteSoupe=await (await call('/carte/',{session})).text();
  assert.equal(before.items.filter(x=>x.name==='Soupe de tripes et de queue de veau').length,1);
