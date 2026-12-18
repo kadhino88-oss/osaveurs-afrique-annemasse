@@ -531,6 +531,8 @@ body{background:var(--paper)}
 .dish-carousel-track{--dish-width:55%;--dish-gap:clamp(.75rem,1.7vw,1.35rem)}
 .dish-carousel-card,.dish-carousel-card:nth-of-type(even){margin-top:0;border-radius:30px 30px 16px 16px}
 .dish-carousel .dish-carousel-card img{height:auto;aspect-ratio:auto}
+.dish-photo-pastels{display:block;overflow:hidden}
+.dish-carousel .dish-photo-pastels img{margin-top:-6.6%}
 .dish-carousel-card>span{align-items:flex-start;min-height:3.7rem}
 .dish-carousel-card>span>span{min-width:0}
 .dish-carousel-card strong{font:600 clamp(1.02rem,2.4vw,1.46rem) var(--serif)}
