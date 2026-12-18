@@ -560,3 +560,17 @@ body{background:var(--paper)}
 /* Avis accessibles directement à la source, sans graphique figé. */
 .review-link{display:flex;gap:1rem 1.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .review-link h2{margin:0}
+
+/* Les plats ont tous le même cadre carré rempli bord à bord. */
+.menu-category:not(#boissons):not(#desserts) .dish-copy .catalogue-photo{
+ height:auto;aspect-ratio:1;overflow:hidden;padding:0;background:transparent;
+}
+.menu-category:not(#boissons):not(#desserts) .dish-copy .catalogue-photo img,
+.dish-carousel .dish-carousel-card > img{
+ display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;object-position:center;background:transparent;
+}
+.dish-carousel .dish-carousel-card > img{height:auto;aspect-ratio:1}
+[data-menu-extra] .gallery-grid figure .photo-signature > img,
+.full-menu + [data-menu-extra] .gallery-grid figure:last-child .photo-signature > img{
+ display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center;
+}
