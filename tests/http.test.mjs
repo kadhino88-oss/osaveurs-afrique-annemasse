@@ -174,7 +174,7 @@ test('carte : même accès restaurant, modifications persistées et carte publiq
  const {session}=await login(call,'dg',dgCode);
  assert.equal((await call('/admin/carte/',{session})).status,200);
  const menu=await (await call('/api/carte/',{session})).json();
- assert.equal(menu.items.length,53);
+ assert.equal(menu.items.length,54);
  assert.equal(menu.items.find(x=>x.id==='plat-eau-bouteille')?.price,'2');
  const old=menu.items.find(x=>x.name==='Mafé poulet');
  const change={...old,price:'18,50',name:'Mafé poulet recette de test & famille'};
@@ -225,11 +225,15 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  const {call}=await http(t,env);
  const {session}=await login(call,'dg',dgCode);
  const before=await (await call('/api/carte/',{session})).json();
- assert.equal(before.items.length,53);
- assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,29);
+ assert.equal(before.items.length,54);
+ assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,30);
  assert.equal(before.items.filter(x=>['boissons','desserts'].includes(x.category)&&x.photo).length,19);
  assert.equal(before.items.filter(x=>x.category==='accompagnements'&&x.photo).length,8);
  assert.equal(before.items.find(x=>x.name==='Tchèpe rouge au poisson').photo,'/assets/carte/tchepe-poisson-maison.webp');
+ const tchepePoulet=before.items.find(x=>x.id==='plat-tchepe-poulet');
+ assert.equal(tchepePoulet.price,before.items.find(x=>x.name==='Tchèpe rouge au poisson').price);
+ assert.equal(tchepePoulet.photo,'/assets/carte/tchepe-poulet-maison.webp');
+ assert.equal((await call(tchepePoulet.photo,{session})).status,200);
  assert.equal(before.items.find(x=>x.name==='Poulet braisé').photo,'/assets/carte/poulet-braise-riz-blanc-maison.webp');
  assert.equal(before.items.find(x=>x.name==='Tchèpe rouge à la viande').photo,'/assets/carte/tchepe-viande-maison.webp');
  assert.equal(before.items.find(x=>x.name==='Spaghetti rognon ou gésiers').photo,'/assets/carte/spaghettis-rognon-maison.webp');
