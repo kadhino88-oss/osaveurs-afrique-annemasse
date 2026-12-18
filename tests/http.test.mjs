@@ -226,7 +226,7 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  const {session}=await login(call,'dg',dgCode);
  const before=await (await call('/api/carte/',{session})).json();
  assert.equal(before.items.length,54);
- assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,33);
+ assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,34);
  assert.equal(before.items.filter(x=>['boissons','desserts'].includes(x.category)&&x.photo).length,19);
  assert.equal(before.items.filter(x=>x.category==='accompagnements'&&x.photo).length,8);
  assert.equal(before.items.find(x=>x.name==='Tchèpe rouge au poisson').photo,'/assets/carte/tchepe-poisson-maison.webp');
@@ -240,6 +240,8 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  assert.equal(before.items.find(x=>x.name==='Capitaine braisé').photo,'/assets/carte/capitaine-braise-attieke-maison.webp');
  assert.equal(before.items.find(x=>x.name==='Tilapia braisé').photo,'/assets/carte/tilapia-braise-maison.webp');
  assert.equal(before.items.find(x=>x.name==='Sauce simple').photo,'/assets/carte/sauce-simple-maison.webp');
+ assert.equal(before.items.find(x=>x.name==='Pintade braisée').photo,'/assets/carte/pintade-braisee-maison.webp');
+ assert.equal((await call('/assets/carte/pintade-braisee-maison.webp',{session})).status,200);
  assert.equal(before.items.find(x=>x.name==='Menu enfant').photo,'/assets/carte/menu-enfant-pagne.webp');
  assert.equal((await call('/assets/carte/menu-enfant-pagne.webp',{session})).status,200);
  assert.equal((await call('/assets/carte/sauce-simple-maison.webp',{session})).status,200);
