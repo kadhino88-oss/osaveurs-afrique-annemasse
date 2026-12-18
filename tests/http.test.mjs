@@ -226,7 +226,7 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  const {session}=await login(call,'dg',dgCode);
  const before=await (await call('/api/carte/',{session})).json();
  assert.equal(before.items.length,53);
- assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,28);
+ assert.equal(before.items.filter(x=>!['boissons','desserts'].includes(x.category)&&x.photo).length,29);
  assert.equal(before.items.filter(x=>['boissons','desserts'].includes(x.category)&&x.photo).length,19);
  assert.equal(before.items.filter(x=>x.category==='accompagnements'&&x.photo).length,8);
  assert.equal(before.items.find(x=>x.name==='Tchèpe rouge au poisson').photo,'/assets/carte/tchepe-poisson-maison.webp');
@@ -244,6 +244,8 @@ test('photos réelles : ancienne illustration retirée sans perdre la modificati
  for(const x of before.items.filter(x=>x.category==='accompagnements')) assert.equal((await call(x.photo,{session})).status,200,x.name);
  const item=before.items.find(x=>x.name==='Pastels');
  assert.equal(item.photo,'/assets/carte/pastels-poisson.webp');
+ assert.equal(before.items.find(x=>x.name==='Gésiers de poulet').photo,'/assets/carte/gesiers-poulet-maison.webp');
+ assert.equal((await call('/assets/carte/gesiers-poulet-maison.webp',{session})).status,200);
  const saved={...item,description:'Viande ou poisson',price:'8',photo:'/assets/carte/illustration-pastels.webp',shown:true};
  env.sqlite.prepare('INSERT INTO site_menu_edits(id,data,version) VALUES(?,?,1)').run(item.id,JSON.stringify(saved));
  const html=await (await call('/carte/',{session})).text();
